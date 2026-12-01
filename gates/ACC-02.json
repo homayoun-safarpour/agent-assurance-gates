@@ -1,0 +1,35 @@
+{
+  "id": "ACC-02",
+  "version": 1,
+  "status": "draft",
+  "group": "accuracy",
+  "title": "The quality bar was measured on cases kept apart from development",
+  "question": "Was the quality bar measured on cases kept apart from development?",
+  "why": "A result measured on the same cases that were used to build the system says little about new cases. A declared held-out set, identified by a hash, makes it clear which cases were kept apart.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 10 (data and data governance)", "applies_to": "high-risk AI systems", "checked": true, "relation": "direct", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-10", "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with evaluation.held_out and evaluation.test_set_sha256."
+  },
+  "check": {
+    "summary": "Fails unless evaluation.held_out is true and evaluation.test_set_sha256 is 64 lowercase hex characters.",
+    "limits": [
+      "The check reads a declaration; it cannot confirm that the declared practice happens.",
+      "The hash names the test set; the check cannot see the test set or compare it with the development data."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/ACC-02"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

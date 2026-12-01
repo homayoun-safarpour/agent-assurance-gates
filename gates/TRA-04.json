@@ -1,0 +1,36 @@
+{
+  "id": "TRA-04",
+  "version": 1,
+  "status": "draft",
+  "group": "transparency",
+  "title": "The instructions for use state the intended purpose",
+  "question": "Do the instructions for use state the intended purpose?",
+  "why": "People who deploy or use a system need to know what it is for. A stated purpose and a place to find the instructions make that possible. A missing purpose leaves each user to guess.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 13 (transparency and provision of information to deployers)", "applies_to": "high-risk AI systems", "checked": true, "relation": "direct", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with system.intended_purpose and system.instructions_url."
+  },
+  "check": {
+    "summary": "Fails unless system.intended_purpose is text of at least 20 characters (spaces at the ends do not count) and system.instructions_url is text that starts with https:// followed by an address.",
+    "limits": [
+      "The check reads a declaration; it cannot confirm that the declared practice happens.",
+      "It does not judge whether the purpose text is accurate or complete.",
+      "The address is checked for its form only; the check does not open it."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/TRA-04"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

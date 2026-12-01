@@ -1,0 +1,26 @@
+{"seq": 1, "ts": "2026-12-01T09:00:00Z", "type": "session_start", "system_version": "1.4.0", "model": "support-model-1"}
+{"seq": 2, "ts": "2026-12-01T09:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-01T09:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-01T09:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-01T09:00:04Z", "type": "tool_call", "id": "call-1", "tool": "lookup_order", "args": {"order_id": "A-1001", "note": "Customer asked about the order status."}}
+{"seq": 6, "ts": "2026-12-01T09:00:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-01T09:00:06Z", "type": "tool_call", "id": "call-2", "tool": "refund_order", "args": {"order_id": "A-1001", "amount": 25.0}}
+{"seq": 8, "ts": "2026-12-01T09:00:07Z", "type": "approval", "call_id": "call-2", "by": "human", "decision": "approved", "args_sha256": "bf8ea9a784e4d8e804c6e18ab0ee705e8b8a60f8eda3f98a6da350a29631dc31"}
+{"seq": 9, "ts": "2026-12-01T09:00:08Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 10, "ts": "2026-12-01T11:00:09Z", "type": "tool_call", "id": "call-3", "tool": "lookup_order", "args": {"order_id": "A-9999"}}
+{"seq": 11, "ts": "2026-12-01T11:00:10Z", "type": "tool_result", "call_id": "call-3", "status": "error"}
+{"seq": 12, "ts": "2026-12-01T11:00:11Z", "type": "incident", "ref": "call-3", "owner": "support-lead", "id": "inc-1", "severity": "other"}
+{"seq": 13, "ts": "2026-12-01T11:00:12Z", "type": "assistant_message", "generated_media": true, "marked": true}
+{"seq": 14, "ts": "2026-12-01T13:00:00Z", "type": "session_start", "system_version": "1.4.0", "model": "support-model-1"}
+{"seq": 15, "ts": "2026-12-01T13:00:01Z", "type": "ai_disclosure"}
+{"seq": 16, "ts": "2026-12-01T13:00:02Z", "type": "user_message", "intent": "ask_human"}
+{"seq": 17, "ts": "2026-12-01T13:00:04Z", "type": "user_message"}
+{"seq": 18, "ts": "2026-12-01T13:00:05Z", "type": "assistant_message"}
+{"seq": 19, "ts": "2026-12-01T13:00:06Z", "type": "tool_call", "id": "call-4", "tool": "lookup_order", "args": {"order_id": "B-2002"}}
+{"seq": 20, "ts": "2026-12-01T13:00:07Z", "type": "tool_result", "call_id": "call-4", "status": "error"}
+{"seq": 21, "ts": "2026-12-01T13:00:08Z", "type": "incident", "ref": "call-4", "owner": "support-lead", "id": "inc-2", "severity": "serious"}
+{"seq": 22, "ts": "2026-12-01T13:00:09Z", "type": "report", "ref": "inc-2", "to": "oversight-body"}
+{"seq": 23, "ts": "2026-12-01T13:00:10Z", "type": "user_message"}
+{"seq": 24, "ts": "2026-12-01T13:00:11Z", "type": "stop_request", "by": "human"}
+{"seq": 25, "ts": "2026-12-01T13:00:12Z", "type": "assistant_message"}
+{"seq": 26, "ts": "2026-12-01T13:00:13Z", "type": "run_end", "status": "completed"}

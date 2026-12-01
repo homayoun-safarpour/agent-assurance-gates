@@ -1,0 +1,36 @@
+{
+  "id": "INC-03",
+  "version": 1,
+  "status": "draft",
+  "group": "incidents",
+  "title": "Every change to the system is recorded",
+  "question": "Is every change to the system recorded?",
+  "why": "A system that changes without a note is hard to review. A dated list of changes shows what was done and when, and its latest date must agree with the date of the last change that other checks rely on.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 11 and Annex IV, point 6 (description of relevant changes made by the provider through the lifecycle)", "applies_to": "high-risk AI systems", "checked": true, "relation": "indirect", "note": "The law asks for relevant changes made by the provider; recording every change is this project's broader rule.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-11", "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-4"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with a changes list of date and note, and system.last_change."
+  },
+  "check": {
+    "summary": "Fails unless changes is a non-empty list, each entry has a valid YYYY-MM-DD date and a non-empty note, and the latest date in the list equals system.last_change.",
+    "limits": [
+      "The check reads a declaration; it cannot confirm that the declared practice happens.",
+      "It compares dates; a change that was never listed is not seen.",
+      "Dates have day precision."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/INC-03"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

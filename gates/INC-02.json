@@ -1,0 +1,36 @@
+{
+  "id": "INC-02",
+  "version": 1,
+  "status": "draft",
+  "group": "incidents",
+  "title": "Serious incidents were reported within the declared deadline",
+  "question": "Were serious incidents reported within the declared deadline?",
+  "why": "A serious incident that is never reported, or reported late, cannot be acted on by the people who need to know. A recorded report with a recipient and a time shows that the system recorded one.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 73 (reporting of serious incidents)", "applies_to": "providers of high-risk AI systems placed on the Union market", "checked": true, "relation": "indirect", "note": "The law decides what counts as a serious incident, who reports, to which authority and by when; this gate only checks that a report was recorded within the team's declared deadline.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["trace", "manifest"],
+    "description": "A trace.jsonl file with incident events that carry id and severity, and report events that carry ref and to, and a manifest.json with incidents.report_deadline_days."
+  },
+  "check": {
+    "summary": "Every incident needs a severity of serious or other; a missing or different value is a finding. Every serious incident needs an id and a later report event whose ref equals that id and whose to is not empty. The time from the incident to the report must be at most incidents.report_deadline_days days. Fails if that value is missing or is not a whole number of 1 or more while a serious incident exists. An id used by two incidents is a finding. Not applicable if there is no incident.",
+    "limits": [
+      "The deadline is the team's declaration; the check does not decide whether an incident is serious under the law, who must report it, to whom, or which legal deadline applies.",
+      "The check sees that a report event exists, not that it reached anyone or what it said.",
+      "It does not decide which incidents are serious; it reads the severity field."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/INC-02"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

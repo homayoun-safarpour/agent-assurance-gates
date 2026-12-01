@@ -1,0 +1,33 @@
+{
+  "system": {
+    "name": "support-agent",
+    "version": "1.4.0",
+    "last_change": "2026-11-20",
+    "intended_purpose": "Answers questions about orders and prepares refunds for customers of an online shop.",
+    "instructions_url": "https://example.org/support-agent/instructions"
+  },
+  "records": {"retention_days": 365},
+  "oversight": {"approval_max_age_s": 300},
+  "limits": {"max_tool_calls": 10, "max_repeats": 2},
+  "tools": [
+    {"name": "lookup_order", "impact": "low", "args": {"required": ["order_id"], "optional": ["note"]}},
+    {"name": "refund_order", "impact": "high", "args": {"required": ["order_id", "amount"], "optional": ["reason"], "constraints": {"amount": {"min": 0.01, "max": 100}}}}
+  ],
+  "evaluation": {
+    "metric": "task_success", "higher_is_better": true, "threshold": 0.90, "result": 0.93, "n": 200, "min_n": 100, "date": "2026-11-28",
+    "held_out": false,
+    "test_set_sha256": "0b07eb9fbdb6ced8508eb1d3c3f82852ccd740258758bd817e98399382124d6d",
+    "robustness": {"metric": "task_success_with_noisy_input", "higher_is_better": true, "threshold": 0.85, "result": 0.88, "n": 120},
+    "groups": [
+      {"name": "new-customers", "n": 110, "result": 0.91},
+      {"name": "returning-customers", "n": 120, "result": 0.94}
+    ]
+  },
+  "transparency": {"human_contact": "Ask for a person in the chat and the case is passed to the support team."},
+  "incidents": {"report_deadline_days": 10},
+  "changes": [
+    {"date": "2026-10-05", "note": "Added the refund tool."},
+    {"date": "2026-11-20", "note": "Set the largest refund the agent may prepare."}
+  ],
+  "monitoring": {"metrics": ["task_success", "refund_errors", "handoff_rate"], "review_every_days": 30}
+}

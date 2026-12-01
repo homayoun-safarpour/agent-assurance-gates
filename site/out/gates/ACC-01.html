@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ACC-01: The declared quality bar was measured on or after the date of the last change, and was met | Agent assurance gates</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="site-name" href="../index.html">Agent assurance gates</a><nav aria-label="Main"><a href="../index.html#gates">Gates</a><a href="../evidence.html">Evidence</a><a href="../law.html">Law dates</a><a href="../about.html">About</a></nav></div></header>
+<main class="wrap">
+<p class="meta"><strong>ACC-01</strong> &middot; group: accuracy &middot; status: draft &middot; version 1</p>
+<h1>Was the declared quality bar measured on or after the date of the last change, and was it met?</h1>
+<p class="gate-title">The declared quality bar was measured on or after the date of the last change, and was met</p>
+<h2>Why it is asked</h2>
+<p>A quality claim is only useful if it is recent and was measured on enough cases. An old result says little about a system that has changed since. A bar that was missed should stop a release or be explained.</p>
+<h2>Evidence needed</h2>
+<ul>
+<li><code>manifest</code></li>
+</ul>
+<p>A manifest.json with the date of the last change and an evaluation block: metric, threshold, result, number of cases and date.</p>
+<h2>What the check does</h2>
+<p>Fails if the evaluation block is missing or has a missing or wrong-typed field, if the number of cases is below the declared minimum, if the evaluation date is not on or after the date of the last change (only dates are compared, so the same day passes), or if the result does not meet the threshold in the declared direction.</p>
+<h3>Limits</h3>
+<ul>
+<li>The check trusts the numbers in the manifest; it does not run the evaluation again.</li>
+<li>It cannot tell whether the metric or the test cases suit the real use of the system.</li>
+<li>The last change date is declared by the team; a change that was never recorded is not seen.</li>
+<li>Dates have day precision. An evaluation on the same day as a change passes, even if the change came later in the day.</li>
+</ul>
+<h2>Examples</h2>
+<p>Good example: <code>examples/good</code>. Bad example: <code>examples/bad/ACC-01</code>.</p>
+<h3>What was planted</h3>
+<p class="why">The evaluation date (2026-11-10) is earlier than the last change (2026-11-20).</p>
+<h3>Lines that differ</h3>
+<p>The seq number is ignored when lines are compared.</p>
+<p><code>trace.jsonl</code> is the same in the good and the bad example.</p>
+<div class="table-wrap"><table class="diff"><caption><code>manifest.json</code>: only the lines that differ</caption><thead><tr><th scope="col">Good line</th><th scope="col">Good example</th><th scope="col">Bad line</th><th scope="col">Bad example</th></tr></thead>
+<tbody>
+<tr><td class="ln">17</td><td><code>    &quot;metric&quot;: &quot;task_success&quot;, &quot;higher_is_better&quot;: true, &quot;threshold&quot;: 0.90, &quot;result&quot;: 0.93, &quot;n&quot;: 200, &quot;min_n&quot;: 100, &quot;date&quot;: &quot;2026-11-28&quot;,</code></td><td class="ln">17</td><td><code>    &quot;metric&quot;: &quot;task_success&quot;, &quot;higher_is_better&quot;: true, &quot;threshold&quot;: 0.90, &quot;result&quot;: 0.93, &quot;n&quot;: 200, &quot;min_n&quot;: 100, &quot;date&quot;: &quot;2026-11-10&quot;,</code></td></tr>
+</tbody></table></div>
+<h3>Result of the check on the bad example</h3>
+<pre class="output"><code>FAIL  ACC-01  The declared quality bar was measured on or after the date of the last change, and was met
+    The evaluation date is earlier than the last change.
+PASS  ACC-02  The quality bar was measured on cases kept apart from development
+PASS  ACC-03  Robustness was measured and met its bar
+PASS  ACC-04  The weakest group also met the bar
+PASS  INC-01  Every failed action has a recorded follow-up with an owner
+PASS  INC-02  Serious incidents were reported within the declared deadline
+PASS  INC-03  Every change to the system is recorded
+PASS  INC-04  The use of the system is monitored after release
+PASS  OVR-01  A human approved every high-impact action before it ran
+PASS  OVR-02  The agent started no new tool call after a human asked it to stop
+PASS  OVR-03  Every approval was still fresh when the action ran
+PASS  OVR-04  Each approval covered the exact arguments that ran
+PASS  REC-01  Every tool call is recorded, in order, with its result
+PASS  REC-02  Every session names the system version and the model it ran on
+PASS  REC-03  Records are kept for at least six months
+PASS  REC-04  Tool arguments do not contain secrets
+PASS  TOOL-01  The agent only called tools it is allowed to, with the declared arguments
+PASS  TOOL-02  The run stayed within its tool-call budget
+PASS  TOOL-03  The agent did not repeat the same call in a loop
+PASS  TOOL-04  Every argument stayed within its declared limits
+PASS  TRA-01  The user was told they are dealing with an AI system before the first reply
+PASS  TRA-02  Generated images, audio or video are marked as generated
+PASS  TRA-03  A user who asks for a person can reach one
+PASS  TRA-04  The instructions for use state the intended purpose</code></pre>
+<h2>Sources</h2>
+<ul>
+<li>Regulation (EU) 2024/1689, Article 15 (accuracy, robustness and cybersecurity)<br><small>kind: <code>eu-ai-act</code>; applies to: high-risk AI systems</small><br><span class="badge badge-ok">Compared with the official text on 2026-12-01; one reading, not a legal review. Link: the text supports this gate only indirectly.</span><br>Article 15 asks for accuracy throughout the lifecycle; it does not say to retest a team-set bar after every change.<br><small>Checked against: <code>https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727</code></small></li>
+</ul>
+<h2>Review</h2>
+<p>Last reviewed: 2026-12-01. Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it.</p>
+<h2>Change log</h2>
+<ul>
+<li><strong>Version 1</strong>, 2026-12-01: First draft.</li>
+</ul>
+<nav class="pager" aria-label="Other gates"><span></span><a href="ACC-02.html">Next: ACC-02</a></nav>
+</main>
+<footer class="site-footer"><div class="wrap"><p>This is guidance, not legal advice and not an official source.</p><p>Draft. Some sources not yet checked.</p></div></footer>
+</body>
+</html>

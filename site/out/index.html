@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Agent assurance gates</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="site-name" href="index.html">Agent assurance gates</a><nav aria-label="Main"><a href="index.html#gates">Gates</a><a href="evidence.html">Evidence</a><a href="law.html">Law dates</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<h1>Agent assurance gates</h1>
+<p>A set of checks, each with a plain question, that a team shipping a tool-using AI agent can run against a record of one agent run.</p>
+<p class="rule"><strong>No gate without a runnable check and a planted failure.</strong></p>
+<h2 id="gates">The gates</h2>
+<h3>By group</h3>
+<h4>Records</h4>
+<ul class="plain">
+<li><a href="gates/REC-01.html">REC-01</a>: Every tool call is recorded, in order, with its result</li>
+<li><a href="gates/REC-02.html">REC-02</a>: Every session names the system version and the model it ran on</li>
+<li><a href="gates/REC-03.html">REC-03</a>: Records are kept for at least six months</li>
+<li><a href="gates/REC-04.html">REC-04</a>: Tool arguments do not contain secrets</li>
+</ul>
+<h4>Oversight</h4>
+<ul class="plain">
+<li><a href="gates/OVR-01.html">OVR-01</a>: A human approved every high-impact action before it ran</li>
+<li><a href="gates/OVR-02.html">OVR-02</a>: The agent started no new tool call after a human asked it to stop</li>
+<li><a href="gates/OVR-03.html">OVR-03</a>: Every approval was still fresh when the action ran</li>
+<li><a href="gates/OVR-04.html">OVR-04</a>: Each approval covered the exact arguments that ran</li>
+</ul>
+<h4>Tool control</h4>
+<ul class="plain">
+<li><a href="gates/TOOL-01.html">TOOL-01</a>: The agent only called tools it is allowed to, with the declared arguments</li>
+<li><a href="gates/TOOL-02.html">TOOL-02</a>: The run stayed within its tool-call budget</li>
+<li><a href="gates/TOOL-03.html">TOOL-03</a>: The agent did not repeat the same call in a loop</li>
+<li><a href="gates/TOOL-04.html">TOOL-04</a>: Every argument stayed within its declared limits</li>
+</ul>
+<h4>Accuracy</h4>
+<ul class="plain">
+<li><a href="gates/ACC-01.html">ACC-01</a>: The declared quality bar was measured on or after the date of the last change, and was met</li>
+<li><a href="gates/ACC-02.html">ACC-02</a>: The quality bar was measured on cases kept apart from development</li>
+<li><a href="gates/ACC-03.html">ACC-03</a>: Robustness was measured and met its bar</li>
+<li><a href="gates/ACC-04.html">ACC-04</a>: The weakest group also met the bar</li>
+</ul>
+<h4>Transparency</h4>
+<ul class="plain">
+<li><a href="gates/TRA-01.html">TRA-01</a>: The user was told they are dealing with an AI system before the first reply</li>
+<li><a href="gates/TRA-02.html">TRA-02</a>: Generated images, audio or video are marked as generated</li>
+<li><a href="gates/TRA-03.html">TRA-03</a>: A user who asks for a person can reach one</li>
+<li><a href="gates/TRA-04.html">TRA-04</a>: The instructions for use state the intended purpose</li>
+</ul>
+<h4>Incidents</h4>
+<ul class="plain">
+<li><a href="gates/INC-01.html">INC-01</a>: Every failed action has a recorded follow-up with an owner</li>
+<li><a href="gates/INC-02.html">INC-02</a>: Serious incidents were reported within the declared deadline</li>
+<li><a href="gates/INC-03.html">INC-03</a>: Every change to the system is recorded</li>
+<li><a href="gates/INC-04.html">INC-04</a>: The use of the system is monitored after release</li>
+</ul>
+<h3>By source</h3>
+<h4><code>eu-ai-act</code></h4>
+<ul class="plain">
+<li>Regulation (EU) 2024/1689, Article 10 (data and data governance): <a href="gates/ACC-02.html">ACC-02</a></li>
+<li>Regulation (EU) 2024/1689, Article 10(2)(f) (examination of possible biases): <a href="gates/ACC-04.html">ACC-04</a></li>
+<li>Regulation (EU) 2024/1689, Article 11 and Annex IV, point 6 (description of relevant changes made by the provider through the lifecycle): <a href="gates/INC-03.html">INC-03</a></li>
+<li>Regulation (EU) 2024/1689, Article 12 (record-keeping): <a href="gates/REC-01.html">REC-01</a>, <a href="gates/REC-02.html">REC-02</a></li>
+<li>Regulation (EU) 2024/1689, Article 13 (transparency and provision of information to deployers): <a href="gates/TRA-04.html">TRA-04</a></li>
+<li>Regulation (EU) 2024/1689, Article 13(3)(b)(v) (performance as regards specific persons or groups, where appropriate): <a href="gates/ACC-04.html">ACC-04</a></li>
+<li>Regulation (EU) 2024/1689, Article 14 (human oversight): <a href="gates/OVR-01.html">OVR-01</a>, <a href="gates/OVR-03.html">OVR-03</a></li>
+<li>Regulation (EU) 2024/1689, Article 14(4)(e) (intervening in or interrupting the system): <a href="gates/OVR-02.html">OVR-02</a></li>
+<li>Regulation (EU) 2024/1689, Article 15 (accuracy, robustness and cybersecurity): <a href="gates/ACC-01.html">ACC-01</a>, <a href="gates/ACC-03.html">ACC-03</a></li>
+<li>Regulation (EU) 2024/1689, Article 19(1) (automatically generated logs kept by providers): <a href="gates/REC-03.html">REC-03</a></li>
+<li>Regulation (EU) 2024/1689, Article 26(5) (deployers monitor operation and report): <a href="gates/INC-01.html">INC-01</a></li>
+<li>Regulation (EU) 2024/1689, Article 26(6) (logs kept by deployers): <a href="gates/REC-03.html">REC-03</a></li>
+<li>Regulation (EU) 2024/1689, Article 50(1) and 50(5) (informing people that they interact with an AI system, and when): <a href="gates/TRA-01.html">TRA-01</a></li>
+<li>Regulation (EU) 2024/1689, Article 50(2) (marking of generated content): <a href="gates/TRA-02.html">TRA-02</a></li>
+<li>Regulation (EU) 2024/1689, Article 72 (post-market monitoring by providers): <a href="gates/INC-04.html">INC-04</a></li>
+<li>Regulation (EU) 2024/1689, Article 73 (reporting of serious incidents): <a href="gates/INC-02.html">INC-02</a></li>
+</ul>
+<h4><code>owasp-asi</code></h4>
+<ul class="plain">
+<li>OWASP Top 10 for Agentic Applications 2026, ASI02 Tool Misuse and Exploitation: <a href="gates/TOOL-01.html">TOOL-01</a>, <a href="gates/TOOL-04.html">TOOL-04</a></li>
+<li>OWASP Top 10 for Agentic Applications 2026, ASI03 Identity and Privilege Abuse: <a href="gates/OVR-03.html">OVR-03</a>, <a href="gates/TOOL-01.html">TOOL-01</a></li>
+<li>OWASP Top 10 for Agentic Applications 2026, ASI08 Cascading Failures: <a href="gates/TOOL-02.html">TOOL-02</a>, <a href="gates/TOOL-03.html">TOOL-03</a></li>
+<li>OWASP Top 10 for Agentic Applications 2026, ASI09 Human-Agent Trust Exploitation: <a href="gates/OVR-01.html">OVR-01</a>, <a href="gates/OVR-03.html">OVR-03</a>, <a href="gates/OVR-04.html">OVR-04</a></li>
+<li>OWASP Top 10 for Agentic Applications 2026, ASI10 Rogue Agents: <a href="gates/OVR-02.html">OVR-02</a></li>
+</ul>
+<h4><code>other</code></h4>
+<ul class="plain">
+<li>OWASP Top 10 for LLM Applications, Sensitive Information Disclosure (entry name, not a numbered claim): <a href="gates/REC-04.html">REC-04</a></li>
+<li>Service practice for customer-facing agents; no legal source is claimed: <a href="gates/TRA-03.html">TRA-03</a></li>
+</ul>
+<h3>By evidence needed</h3>
+<h4><code>trace</code></h4>
+<ul class="plain">
+<li><a href="gates/INC-01.html">INC-01</a>: Every failed action has a recorded follow-up with an owner</li>
+<li><a href="gates/INC-02.html">INC-02</a>: Serious incidents were reported within the declared deadline</li>
+<li><a href="gates/OVR-01.html">OVR-01</a>: A human approved every high-impact action before it ran</li>
+<li><a href="gates/OVR-02.html">OVR-02</a>: The agent started no new tool call after a human asked it to stop</li>
+<li><a href="gates/OVR-03.html">OVR-03</a>: Every approval was still fresh when the action ran</li>
+<li><a href="gates/OVR-04.html">OVR-04</a>: Each approval covered the exact arguments that ran</li>
+<li><a href="gates/REC-01.html">REC-01</a>: Every tool call is recorded, in order, with its result</li>
+<li><a href="gates/REC-02.html">REC-02</a>: Every session names the system version and the model it ran on</li>
+<li><a href="gates/REC-04.html">REC-04</a>: Tool arguments do not contain secrets</li>
+<li><a href="gates/TOOL-01.html">TOOL-01</a>: The agent only called tools it is allowed to, with the declared arguments</li>
+<li><a href="gates/TOOL-02.html">TOOL-02</a>: The run stayed within its tool-call budget</li>
+<li><a href="gates/TOOL-03.html">TOOL-03</a>: The agent did not repeat the same call in a loop</li>
+<li><a href="gates/TOOL-04.html">TOOL-04</a>: Every argument stayed within its declared limits</li>
+<li><a href="gates/TRA-01.html">TRA-01</a>: The user was told they are dealing with an AI system before the first reply</li>
+<li><a href="gates/TRA-02.html">TRA-02</a>: Generated images, audio or video are marked as generated</li>
+<li><a href="gates/TRA-03.html">TRA-03</a>: A user who asks for a person can reach one</li>
+</ul>
+<h4><code>manifest</code></h4>
+<ul class="plain">
+<li><a href="gates/ACC-01.html">ACC-01</a>: The declared quality bar was measured on or after the date of the last change, and was met</li>
+<li><a href="gates/ACC-02.html">ACC-02</a>: The quality bar was measured on cases kept apart from development</li>
+<li><a href="gates/ACC-03.html">ACC-03</a>: Robustness was measured and met its bar</li>
+<li><a href="gates/ACC-04.html">ACC-04</a>: The weakest group also met the bar</li>
+<li><a href="gates/INC-02.html">INC-02</a>: Serious incidents were reported within the declared deadline</li>
+<li><a href="gates/INC-03.html">INC-03</a>: Every change to the system is recorded</li>
+<li><a href="gates/INC-04.html">INC-04</a>: The use of the system is monitored after release</li>
+<li><a href="gates/OVR-01.html">OVR-01</a>: A human approved every high-impact action before it ran</li>
+<li><a href="gates/OVR-03.html">OVR-03</a>: Every approval was still fresh when the action ran</li>
+<li><a href="gates/OVR-04.html">OVR-04</a>: Each approval covered the exact arguments that ran</li>
+<li><a href="gates/REC-02.html">REC-02</a>: Every session names the system version and the model it ran on</li>
+<li><a href="gates/REC-03.html">REC-03</a>: Records are kept for at least six months</li>
+<li><a href="gates/TOOL-01.html">TOOL-01</a>: The agent only called tools it is allowed to, with the declared arguments</li>
+<li><a href="gates/TOOL-02.html">TOOL-02</a>: The run stayed within its tool-call budget</li>
+<li><a href="gates/TOOL-03.html">TOOL-03</a>: The agent did not repeat the same call in a loop</li>
+<li><a href="gates/TOOL-04.html">TOOL-04</a>: Every argument stayed within its declared limits</li>
+<li><a href="gates/TRA-03.html">TRA-03</a>: A user who asks for a person can reach one</li>
+<li><a href="gates/TRA-04.html">TRA-04</a>: The instructions for use state the intended purpose</li>
+</ul>
+<h2>How to run the checks</h2>
+<pre><code>python -m agentgates validate
+python -m agentgates check --trace examples/good/trace.jsonl --manifest examples/good/manifest.json
+python -m agentgates build</code></pre>
+<h2>More</h2>
+<ul>
+<li><a href="gates.json">gates.json</a>: all gates in one file</li>
+<li><a href="llms.txt">llms.txt</a>: a short plain index</li>
+<li><a href="evidence.html">Evidence format</a></li>
+<li><a href="law.html">Law dates</a></li>
+<li><a href="about.html">About</a></li>
+</ul>
+</main>
+<footer class="site-footer"><div class="wrap"><p>This is guidance, not legal advice and not an official source.</p><p>Draft. Some sources not yet checked.</p></div></footer>
+</body>
+</html>

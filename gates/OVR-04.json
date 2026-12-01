@@ -1,0 +1,36 @@
+{
+  "id": "OVR-04",
+  "version": 1,
+  "status": "draft",
+  "group": "oversight",
+  "title": "Each approval covered the exact arguments that ran",
+  "question": "Did each approval cover the exact arguments that ran?",
+  "why": "A person who approves a refund of 25 has not approved a refund of 250. Tying the approval to a hash of the arguments shows that the action that ran is the action that was approved.",
+  "sources": [
+    {"kind": "owasp-asi", "ref": "OWASP Top 10 for Agentic Applications 2026, ASI09 Human-Agent Trust Exploitation", "applies_to": "agentic applications", "checked": true, "relation": "indirect", "note": "OWASP recommends comparing actions with approved workflows; binding an approval to a hash of the exact arguments is this project's method.", "checked_against": ["https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["trace", "manifest"],
+    "description": "A trace.jsonl file whose approval events carry args_sha256, and a manifest.json with the impact of each tool."
+  },
+  "check": {
+    "summary": "Looks at executed high-impact calls (result ok or error) that have a counting human approval, as OVR-01 defines it. The args_sha256 of that approval must be 64 lowercase hex characters and must equal the SHA-256 of the canonical form of the args of the call. A missing or malformed args_sha256 is a finding. Not applicable if there is no such call.",
+    "limits": [
+      "The check trusts the hash in the approval; it cannot see what the person was shown.",
+      "The canonical form is the one in docs/EVIDENCE.md; a hash made another way will not match.",
+      "A call without a counting human approval is not judged here; OVR-01 reports it."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/OVR-04"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

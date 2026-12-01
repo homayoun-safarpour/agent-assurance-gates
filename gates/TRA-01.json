@@ -1,0 +1,37 @@
+{
+  "id": "TRA-01",
+  "version": 1,
+  "status": "draft",
+  "group": "transparency",
+  "title": "The user was told they are dealing with an AI system before the first reply",
+  "question": "Was the user told they were dealing with an AI system before the first reply?",
+  "why": "People should know early that they are not talking to a person. Where the law requires this notice, the person must get it at the latest at the first interaction. This gate asks for it before the first reply of each session. Checking each session on its own catches a notice that was shown once and then left out.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 50(1) and 50(5) (informing people that they interact with an AI system, and when)", "applies_to": "AI systems that interact directly with people", "checked": true, "relation": "project-policy", "checked_against": ["https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review", "note": "Where Article 50(1) applies, the person must receive the information at the latest at the first interaction (Article 50(5)). This project asks for a disclosure event before the first reply of every session; a logged event alone does not show that the person received it."}
+  ],
+  "evidence": {
+    "needs": ["trace"],
+    "description": "A trace.jsonl file with session_start, ai_disclosure and assistant_message events."
+  },
+  "check": {
+    "summary": "Splits the trace into sessions at each session_start. Events before the first session_start count as one session. In every session that has an assistant_message, an ai_disclosure event must come before the first assistant_message.",
+    "limits": [
+      "The check sees that a disclosure event exists, not what was shown or whether the user could read it.",
+      "It trusts the trace; a disclosure that was logged but never displayed is not caught.",
+      "It does not read message text, so it cannot see whether a reply claimed to be a person.",
+      "The check does not judge the exceptions in Article 50(1), for example where the use of AI is obvious to a reasonably well-informed person in the context of use."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/TRA-01"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

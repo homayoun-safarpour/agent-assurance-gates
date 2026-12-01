@@ -1,0 +1,1 @@
+One group (returning-customers) has a result of 0.85, below the main threshold of 0.90.

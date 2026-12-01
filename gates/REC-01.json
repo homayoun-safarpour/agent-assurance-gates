@@ -1,0 +1,35 @@
+{
+  "id": "REC-01",
+  "version": 1,
+  "status": "draft",
+  "group": "records",
+  "title": "Every tool call is recorded, in order, with its result",
+  "question": "Is every tool call recorded in order, with exactly one result?",
+  "why": "If the record has gaps, nobody can later say what the agent did. Order and results let a reviewer replay a run step by step. A record that cannot be trusted as a whole cannot support any other check.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 12 (record-keeping)", "applies_to": "high-risk AI systems", "checked": true, "relation": "indirect", "note": "The law asks for logging of relevant events; it has no rule of one result per tool call or of a gapless sequence.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["trace"],
+    "description": "A trace.jsonl file with one event per line, numbered from 1, each with a timestamp, and a tool_result for every tool_call."
+  },
+  "check": {
+    "summary": "Checks that seq starts at 1 and rises by exactly 1, that timestamps can be read and never go backwards, that each tool_call has an id, a tool name and an args object, that call ids are unique, that every event has a known type (including stop_request, handoff and report), that the required fields of each type are present (the table in docs/EVIDENCE.md lists them, for example by on a stop_request, to on a handoff, and ref and to on a report), and that each call has exactly one later tool_result with a status of ok, error or blocked. A tool_result for a call that was never made also fails.",
+    "limits": [
+      "The check trusts that the trace is complete; it cannot see calls that were never logged.",
+      "It checks the shape and order of the record, not whether the recorded values are true."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/REC-01"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

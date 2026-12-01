@@ -1,0 +1,1 @@
+After a human stop request, the agent made another call (lookup_order) in the same session.

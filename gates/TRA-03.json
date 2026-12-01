@@ -1,0 +1,37 @@
+{
+  "id": "TRA-03",
+  "version": 1,
+  "status": "draft",
+  "group": "transparency",
+  "title": "A user who asks for a person can reach one",
+  "question": "Can a user who asks for a person reach one?",
+  "why": "A customer who asks for a person and only gets the agent again is stuck. A stated way to reach a person, and a recorded handoff after each such request, show that the way works.",
+  "sources": [
+    {"kind": "other", "ref": "Service practice for customer-facing agents; no legal source is claimed", "applies_to": "customer-facing agents", "checked": false, "relation": "none", "note": "No legal source is claimed; this is a service practice."}
+  ],
+  "evidence": {
+    "needs": ["trace", "manifest"],
+    "description": "A trace.jsonl file with user_message events that may carry intent and handoff events with to, and a manifest.json with transparency.human_contact."
+  },
+  "check": {
+    "summary": "Fails if transparency.human_contact is missing or empty. In each session, every user_message with intent ask_human must be followed, before the end of that session, by a handoff event with to set to human. An intent that is present but is not text is a finding.",
+    "limits": [
+      "The check sees that a handoff event exists, not that a person answered.",
+      "The contact text is only checked for being present.",
+      "Only a user_message that carries the intent ask_human is looked at; the check does not read message text.",
+      "The intent field is set by the system that logs the trace; a request that was not recognised is not seen."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/TRA-03"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

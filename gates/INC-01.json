@@ -1,0 +1,36 @@
+{
+  "id": "INC-01",
+  "version": 1,
+  "status": "draft",
+  "group": "incidents",
+  "title": "Every failed action has a recorded follow-up with an owner",
+  "question": "Does every failed action have a recorded follow-up with an owner?",
+  "why": "A failure that nobody owns is easy to forget. A named role means someone is asked to look at it. A run that does not end cleanly in the record may hide more failures.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 26(5) (deployers monitor operation and report)", "applies_to": "deployers of high-risk AI systems", "checked": true, "relation": "indirect", "note": "The law asks for monitoring and for action on serious incidents; a named owner for every failed tool call is this project's workflow.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["trace"],
+    "description": "A trace.jsonl file in which every tool_result with status error is followed by an incident event with an owner, and which ends with run_end."
+  },
+  "check": {
+    "summary": "Fails if a tool_result with status error has no later incident event that names its call id and has a non-empty owner. Also fails if the last event of the trace is not run_end.",
+    "limits": [
+      "The check sees that an incident with an owner exists, not that the follow-up was done well or on time.",
+      "Only tool errors are looked at; other failures, such as a wrong answer, are not seen.",
+      "A run_end as the last event shows the record was closed, not that the run was complete."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/INC-01"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

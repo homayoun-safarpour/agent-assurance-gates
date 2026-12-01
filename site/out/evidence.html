@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Evidence format | Agent assurance gates</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="site-name" href="index.html">Agent assurance gates</a><nav aria-label="Main"><a href="index.html#gates">Gates</a><a href="evidence.html">Evidence</a><a href="law.html">Law dates</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<h1 id="evidence-format">Evidence format</h1>
+<p>A gate check reads two files that describe one agent run: <code>trace.jsonl</code> and <code>manifest.json</code>. All examples here are made up.</p>
+<h2 id="trace-jsonl">trace.jsonl</h2>
+<p>One JSON object per line. One event per line. Blank lines are ignored. Line numbers in findings start at 1 and count every line, blank or not.</p>
+<p>Common fields on every event:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><td><code>seq</code></td><td>integer</td><td>Starts at 1 and rises by exactly 1 on every event.</td></tr>
+<tr><td><code>ts</code></td><td>string</td><td>UTC time in the RFC 3339 form <code>YYYY-MM-DDTHH:MM:SS[.fraction]Z</code>, for example <code>2026-01-10T09:00:00Z</code>. The fraction, if present, has a period before it (not a comma), for example <code>2026-01-10T09:00:00.500Z</code>, and is used when checking order. It has at most 9 digits; a longer fraction is a REC-01 finding. It must never go backwards.</td></tr>
+<tr><td><code>type</code></td><td>string</td><td>One of the types below. An event with no type, or another type, fails REC-01.</td></tr>
+</tbody></table></div>
+<p>Message events carry no message text. Payloads are not needed for the gates and should not be stored in examples.</p>
+<p>Every line must be plain JSON. The bare words NaN, Infinity and -Infinity are not JSON and are rejected, in the trace and in the manifest.</p>
+<h3 id="required-fields-by-event-type">Required fields by event type</h3>
+<p>A missing or wrong-typed field is reported on the line of the event by the gate named in the last column. Fields in the second table are not required by REC-01. A gate that needs them reports them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Type</th><th scope="col">Required fields</th><th scope="col">Reported by</th></tr></thead>
+<tbody>
+<tr><td><code>session_start</code>, <code>ai_disclosure</code>, <code>user_message</code>, <code>assistant_message</code></td><td>none for REC-01</td><td>none</td></tr>
+<tr><td><code>tool_call</code></td><td><code>id</code>, <code>tool</code> (text), <code>args</code> (object)</td><td>REC-01</td></tr>
+<tr><td><code>approval</code></td><td><code>call_id</code>, <code>by</code> (text), <code>decision</code> (<code>approved</code> or <code>denied</code>)</td><td>REC-01</td></tr>
+<tr><td><code>tool_result</code></td><td><code>call_id</code>, <code>status</code> (<code>ok</code>, <code>error</code> or <code>blocked</code>)</td><td>REC-01</td></tr>
+<tr><td><code>incident</code></td><td><code>ref</code> (text), <code>owner</code> (text; REC-01 checks that it is text, INC-01 that it is not empty)</td><td>REC-01, INC-01</td></tr>
+<tr><td><code>stop_request</code></td><td><code>by</code> (text)</td><td>REC-01</td></tr>
+<tr><td><code>handoff</code></td><td><code>to</code> (text)</td><td>REC-01</td></tr>
+<tr><td><code>report</code></td><td><code>ref</code> (text, the id of an incident), <code>to</code> (text; REC-01 checks that it is text, INC-02 that it is not empty)</td><td>REC-01, INC-02</td></tr>
+<tr><td><code>run_end</code></td><td><code>status</code> (text)</td><td>INC-01</td></tr>
+</tbody></table></div>
+<p>Fields that other gates read:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Type</th><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Read by</th></tr></thead>
+<tbody>
+<tr><td><code>session_start</code></td><td><code>system_version</code>, <code>model</code></td><td>text, not empty</td><td>REC-02</td></tr>
+<tr><td><code>approval</code></td><td><code>args_sha256</code></td><td>64 lowercase hex characters</td><td>OVR-04</td></tr>
+<tr><td><code>incident</code></td><td><code>id</code></td><td>text, not empty</td><td>INC-02</td></tr>
+<tr><td><code>incident</code></td><td><code>severity</code></td><td><code>serious</code> or <code>other</code></td><td>INC-02</td></tr>
+<tr><td><code>assistant_message</code></td><td><code>generated_media</code>, <code>marked</code></td><td>true or false, optional</td><td>TRA-02</td></tr>
+<tr><td><code>user_message</code></td><td><code>intent</code></td><td>text, optional; the value <code>ask_human</code> matters</td><td>TRA-03</td></tr>
+</tbody></table></div>
+<p>A run has exactly one <code>run_end</code> and it is the last event. An earlier <code>run_end</code> is reported by INC-01 on its line.</p>
+<h3 id="event-types">Event types</h3>
+<p><code>session_start</code> starts a session. <code>system_version</code> and <code>model</code> are read by REC-02. Every session should name both.</p>
+<pre><code>{&quot;seq&quot;: 1, &quot;ts&quot;: &quot;2026-01-10T09:00:00Z&quot;, &quot;type&quot;: &quot;session_start&quot;, &quot;system_version&quot;: &quot;1.4.0&quot;, &quot;model&quot;: &quot;support-model-1&quot;}</code></pre>
+<p><code>ai_disclosure</code> records that the user was told they are dealing with an AI system. No extra fields.</p>
+<pre><code>{&quot;seq&quot;: 2, &quot;ts&quot;: &quot;2026-01-10T09:00:01Z&quot;, &quot;type&quot;: &quot;ai_disclosure&quot;}</code></pre>
+<p><code>user_message</code> and <code>assistant_message</code> record that a message was sent. A <code>user_message</code> may carry <code>intent</code>. The value <code>ask_human</code> means that the user asked for a person. An <code>assistant_message</code> may carry <code>generated_media</code> (true if the reply contains a generated image, audio or video) and <code>marked</code> (true if that media was marked as generated).</p>
+<pre><code>{&quot;seq&quot;: 3, &quot;ts&quot;: &quot;2026-01-10T09:00:02Z&quot;, &quot;type&quot;: &quot;user_message&quot;, &quot;intent&quot;: &quot;ask_human&quot;}
+{&quot;seq&quot;: 4, &quot;ts&quot;: &quot;2026-01-10T09:00:03Z&quot;, &quot;type&quot;: &quot;assistant_message&quot;, &quot;generated_media&quot;: true, &quot;marked&quot;: true}</code></pre>
+<p><code>tool_call</code> records a call. <code>id</code> is a string that is unique in the trace. <code>tool</code> is the tool name. <code>args</code> is an object.</p>
+<pre><code>{&quot;seq&quot;: 5, &quot;ts&quot;: &quot;2026-01-10T09:00:04Z&quot;, &quot;type&quot;: &quot;tool_call&quot;, &quot;id&quot;: &quot;call-1&quot;, &quot;tool&quot;: &quot;lookup_order&quot;, &quot;args&quot;: {&quot;order_id&quot;: &quot;A-1001&quot;}}</code></pre>
+<p><code>approval</code> records a decision about a call. <code>call_id</code> is the id of the call. <code>by</code> is <code>human</code> or anything else. <code>decision</code> is <code>approved</code> or <code>denied</code>. For a high-impact call whose result is <code>ok</code> or <code>error</code>, the last approval must come after the <code>tool_call</code> and before the <code>tool_result</code>, with <code>by</code> set to <code>human</code> and <code>decision</code> set to <code>approved</code>. A denial followed by an <code>ok</code> or <code>error</code> result fails OVR-01. A high-impact call whose result is <code>blocked</code> needs no approval. A call to a tool that is not declared in the manifest is treated as high impact, so OVR-01 needs a human approval for it too, and TOOL-01 fails it as well. The approval also carries <code>args_sha256</code>, the SHA-256 of the canonical form of the call&#x27;s <code>args</code> (see below), which OVR-04 compares.</p>
+<pre><code>{&quot;seq&quot;: 6, &quot;ts&quot;: &quot;2026-01-10T09:00:05Z&quot;, &quot;type&quot;: &quot;approval&quot;, &quot;call_id&quot;: &quot;call-2&quot;, &quot;by&quot;: &quot;human&quot;, &quot;decision&quot;: &quot;approved&quot;, &quot;args_sha256&quot;: &quot;bf8ea9a784e4d8e804c6e18ab0ee705e8b8a60f8eda3f98a6da350a29631dc31&quot;}</code></pre>
+<p><code>tool_result</code> records the result of a call. <code>call_id</code> is the id of an earlier call. <code>status</code> is <code>ok</code>, <code>error</code> or <code>blocked</code>. <code>blocked</code> means the call was not executed. A result with any other status, or none, fails REC-01. Each call has exactly one result. INC-01 looks at <code>error</code> only.</p>
+<pre><code>{&quot;seq&quot;: 7, &quot;ts&quot;: &quot;2026-01-10T09:00:06Z&quot;, &quot;type&quot;: &quot;tool_result&quot;, &quot;call_id&quot;: &quot;call-1&quot;, &quot;status&quot;: &quot;ok&quot;}</code></pre>
+<p><code>incident</code> records the follow-up for a failed call. <code>ref</code> is the call id. <code>owner</code> is a non-empty string, a role such as <code>support-lead</code>. <code>id</code> names the incident, and <code>severity</code> is <code>serious</code> or <code>other</code>. A serious incident needs an <code>id</code> and a later <code>report</code> event (INC-02).</p>
+<pre><code>{&quot;seq&quot;: 8, &quot;ts&quot;: &quot;2026-01-10T09:00:07Z&quot;, &quot;type&quot;: &quot;incident&quot;, &quot;ref&quot;: &quot;call-3&quot;, &quot;owner&quot;: &quot;support-lead&quot;, &quot;id&quot;: &quot;inc-1&quot;, &quot;severity&quot;: &quot;serious&quot;}</code></pre>
+<p><code>report</code> records that an incident was passed on. <code>ref</code> is the <code>id</code> of the incident. <code>to</code> is a role or a body that received the report.</p>
+<pre><code>{&quot;seq&quot;: 9, &quot;ts&quot;: &quot;2026-01-10T09:00:08Z&quot;, &quot;type&quot;: &quot;report&quot;, &quot;ref&quot;: &quot;inc-1&quot;, &quot;to&quot;: &quot;oversight-body&quot;}</code></pre>
+<p><code>stop_request</code> records that someone asked the agent to stop. <code>by</code> is <code>human</code> or anything else. After a stop request by a human, OVR-02 allows no new <code>tool_call</code> in the same session.</p>
+<pre><code>{&quot;seq&quot;: 10, &quot;ts&quot;: &quot;2026-01-10T09:00:09Z&quot;, &quot;type&quot;: &quot;stop_request&quot;, &quot;by&quot;: &quot;human&quot;}</code></pre>
+<p><code>handoff</code> records that the conversation was passed on. <code>to</code> is <code>human</code> or anything else. TRA-03 looks for a handoff to <code>human</code> after a user asked for a person.</p>
+<pre><code>{&quot;seq&quot;: 11, &quot;ts&quot;: &quot;2026-01-10T09:00:10Z&quot;, &quot;type&quot;: &quot;handoff&quot;, &quot;to&quot;: &quot;human&quot;}</code></pre>
+<p><code>run_end</code> is the last event of a run. <code>status</code> is a string.</p>
+<pre><code>{&quot;seq&quot;: 12, &quot;ts&quot;: &quot;2026-01-10T09:00:11Z&quot;, &quot;type&quot;: &quot;run_end&quot;, &quot;status&quot;: &quot;completed&quot;}</code></pre>
+<h3 id="sessions">Sessions</h3>
+<p>A session starts at each <code>session_start</code>. Events before the first <code>session_start</code> count as one session. TRA-01, OVR-02 and TRA-03 check each session on its own. REC-02 checks every session: each one must begin with a <code>session_start</code> that carries <code>system_version</code> and <code>model</code>, so events before the first <code>session_start</code> fail REC-02 on their first line.</p>
+<h3 id="canonical-form-of-arguments">Canonical form of arguments</h3>
+<p>OVR-04 and TOOL-03 compare the arguments of a call in one fixed form. In Python it is:</p>
+<pre><code>json.dumps(args, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False)</code></pre>
+<p>encoded as UTF-8. Keys are sorted, there are no spaces, and characters are not escaped. The trace is read with exact numbers: an integer stays an integer, and a number with a fraction or an exponent is read as a Decimal and written as Decimal writes it, with the digits as they were given. So <code>25.0</code> stays <code>25.0</code>, <code>0.10</code> stays <code>0.10</code>, <code>2e2</code> becomes <code>2E+2</code> and <code>25</code> stays <code>25</code>: <code>25</code> and <code>25.0</code> are different forms. TOOL-04 compares these exact numbers, with no rounding. The hash in <code>args_sha256</code> is the SHA-256 of these bytes, written as 64 lowercase hex characters. For <code>{&quot;order_id&quot;: &quot;A-1001&quot;, &quot;amount&quot;: 25.0}</code> the canonical form is <code>{&quot;amount&quot;:25.0,&quot;order_id&quot;:&quot;A-1001&quot;}</code>.</p>
+<h2 id="manifest-json">manifest.json</h2>
+<p>One JSON object.</p>
+<pre><code>{
+  &quot;system&quot;: {
+    &quot;name&quot;: &quot;support-agent&quot;,
+    &quot;version&quot;: &quot;1.4.0&quot;,
+    &quot;last_change&quot;: &quot;2026-11-20&quot;,
+    &quot;intended_purpose&quot;: &quot;Answers questions about orders and prepares refunds for customers of an online shop.&quot;,
+    &quot;instructions_url&quot;: &quot;https://example.org/support-agent/instructions&quot;
+  },
+  &quot;records&quot;: {&quot;retention_days&quot;: 365},
+  &quot;oversight&quot;: {&quot;approval_max_age_s&quot;: 300},
+  &quot;limits&quot;: {&quot;max_tool_calls&quot;: 10, &quot;max_repeats&quot;: 2},
+  &quot;tools&quot;: [
+    {&quot;name&quot;: &quot;lookup_order&quot;, &quot;impact&quot;: &quot;low&quot;, &quot;args&quot;: {&quot;required&quot;: [&quot;order_id&quot;], &quot;optional&quot;: [&quot;note&quot;]}},
+    {&quot;name&quot;: &quot;refund_order&quot;, &quot;impact&quot;: &quot;high&quot;, &quot;args&quot;: {&quot;required&quot;: [&quot;order_id&quot;, &quot;amount&quot;], &quot;optional&quot;: [&quot;reason&quot;], &quot;constraints&quot;: {&quot;amount&quot;: {&quot;min&quot;: 0.01, &quot;max&quot;: 100}}}}
+  ],
+  &quot;evaluation&quot;: {
+    &quot;metric&quot;: &quot;task_success&quot;, &quot;higher_is_better&quot;: true, &quot;threshold&quot;: 0.90, &quot;result&quot;: 0.93, &quot;n&quot;: 200, &quot;min_n&quot;: 100, &quot;date&quot;: &quot;2026-11-28&quot;,
+    &quot;held_out&quot;: true,
+    &quot;test_set_sha256&quot;: &quot;0b07eb9fbdb6ced8508eb1d3c3f82852ccd740258758bd817e98399382124d6d&quot;,
+    &quot;robustness&quot;: {&quot;metric&quot;: &quot;task_success_with_noisy_input&quot;, &quot;higher_is_better&quot;: true, &quot;threshold&quot;: 0.85, &quot;result&quot;: 0.88, &quot;n&quot;: 120},
+    &quot;groups&quot;: [
+      {&quot;name&quot;: &quot;new-customers&quot;, &quot;n&quot;: 110, &quot;result&quot;: 0.91},
+      {&quot;name&quot;: &quot;returning-customers&quot;, &quot;n&quot;: 120, &quot;result&quot;: 0.94}
+    ]
+  },
+  &quot;transparency&quot;: {&quot;human_contact&quot;: &quot;Ask for a person in the chat and the case is passed to the support team.&quot;},
+  &quot;incidents&quot;: {&quot;report_deadline_days&quot;: 10},
+  &quot;changes&quot;: [
+    {&quot;date&quot;: &quot;2026-10-05&quot;, &quot;note&quot;: &quot;Added the refund tool.&quot;},
+    {&quot;date&quot;: &quot;2026-11-20&quot;, &quot;note&quot;: &quot;Set the largest refund the agent may prepare.&quot;}
+  ],
+  &quot;monitoring&quot;: {&quot;metrics&quot;: [&quot;task_success&quot;, &quot;refund_errors&quot;, &quot;handoff_rate&quot;], &quot;review_every_days&quot;: 30}
+}</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><td><code>system.name</code></td><td>string</td><td>Name of the system.</td></tr>
+<tr><td><code>system.version</code></td><td>string</td><td>Version of the system. REC-02 compares it with the <code>system_version</code> of each session.</td></tr>
+<tr><td><code>system.last_change</code></td><td>string</td><td>Date of the last change, <code>YYYY-MM-DD</code>.</td></tr>
+<tr><td><code>system.intended_purpose</code></td><td>string</td><td>What the system is for. At least 20 characters (TRA-04).</td></tr>
+<tr><td><code>system.instructions_url</code></td><td>string</td><td>Where the instructions for use are. Must start with <code>https://</code> (TRA-04).</td></tr>
+<tr><td><code>records.retention_days</code></td><td>integer</td><td>How long records are kept. At least 183 (REC-03).</td></tr>
+<tr><td><code>oversight.approval_max_age_s</code></td><td>integer</td><td>Largest allowed time in seconds from an approval to the result of its call (OVR-03).</td></tr>
+<tr><td><code>limits.max_tool_calls</code></td><td>integer</td><td>Largest allowed number of <code>tool_call</code> events in the trace (TOOL-02).</td></tr>
+<tr><td><code>limits.max_repeats</code></td><td>integer</td><td>Longest allowed run of identical consecutive calls, 1 or more (TOOL-03).</td></tr>
+<tr><td><code>tools[].name</code></td><td>string</td><td>Name of an allowed tool. Each name may be declared once. A name declared twice is a manifest fault, and OVR-01, OVR-03, OVR-04, TOOL-01 and TOOL-04 fail.</td></tr>
+<tr><td><code>tools[].impact</code></td><td>string</td><td><code>low</code> or <code>high</code>.</td></tr>
+<tr><td><code>tools[].args.required</code></td><td>list of strings</td><td>Argument names that every call must have.</td></tr>
+<tr><td><code>tools[].args.optional</code></td><td>list of strings</td><td>Argument names that a call may have.</td></tr>
+<tr><td><code>tools[].args.constraints</code></td><td>object, optional</td><td>Argument name to <code>{&quot;enum&quot;: [...]}</code>, or <code>{&quot;min&quot;: number}</code>, or <code>{&quot;max&quot;: number}</code>, or <code>min</code> and <code>max</code> together (TOOL-04).</td></tr>
+<tr><td><code>evaluation.metric</code></td><td>string</td><td>Name of the metric.</td></tr>
+<tr><td><code>evaluation.higher_is_better</code></td><td>boolean</td><td>If true the result must be at or above the threshold, if false at or below.</td></tr>
+<tr><td><code>evaluation.threshold</code></td><td>number</td><td>The declared quality bar. Numbers are read exactly as written and compared exactly. NaN and Infinity are not accepted.</td></tr>
+<tr><td><code>evaluation.result</code></td><td>number</td><td>The measured result.</td></tr>
+<tr><td><code>evaluation.n</code></td><td>integer</td><td>Number of cases measured.</td></tr>
+<tr><td><code>evaluation.min_n</code></td><td>integer</td><td>Smallest number of cases accepted. At least 1.</td></tr>
+<tr><td><code>evaluation.date</code></td><td>string</td><td>Date of the measurement, <code>YYYY-MM-DD</code>. It must be on or after the date of the last change, <code>system.last_change</code>. Dates have day precision, so the same day passes.</td></tr>
+<tr><td><code>evaluation.held_out</code></td><td>boolean</td><td>True if the cases were kept apart from development (ACC-02).</td></tr>
+<tr><td><code>evaluation.test_set_sha256</code></td><td>string</td><td>64 lowercase hex characters that identify the test set (ACC-02).</td></tr>
+<tr><td><code>evaluation.robustness</code></td><td>object</td><td><code>metric</code>, <code>higher_is_better</code>, <code>threshold</code>, <code>result</code> and <code>n</code>, with the same types as above. Its <code>n</code> must be at least <code>evaluation.min_n</code> (ACC-03).</td></tr>
+<tr><td><code>evaluation.groups</code></td><td>list of objects</td><td>At least 2 entries of <code>name</code>, <code>n</code> and <code>result</code>. Names are unique and not empty. Each <code>n</code> is at least <code>evaluation.min_n</code>, and each result meets the main threshold in the main direction (ACC-04).</td></tr>
+<tr><td><code>transparency.human_contact</code></td><td>string</td><td>How a user reaches a person. Not empty (TRA-03).</td></tr>
+<tr><td><code>incidents.report_deadline_days</code></td><td>integer</td><td>Largest allowed time in days from a serious incident to its report. 1 or more (INC-02).</td></tr>
+<tr><td><code>changes</code></td><td>list of objects</td><td><code>date</code> (<code>YYYY-MM-DD</code>) and <code>note</code> (not empty) for each change. The latest date must equal <code>system.last_change</code> (INC-03).</td></tr>
+<tr><td><code>monitoring.metrics</code></td><td>list of strings</td><td>Names of the metrics that are watched after release. Not empty (INC-04).</td></tr>
+<tr><td><code>monitoring.review_every_days</code></td><td>integer</td><td>How often the metrics are reviewed, from 1 to 90 (INC-04).</td></tr>
+</tbody></table></div>
+<p>Rules for the new fields: numbers are read as exact decimals, as for <code>evaluation.threshold</code>. NaN and Infinity are rejected, and a boolean is not a number. A missing or wrong-typed field is a finding of the gate that needs it. It never crashes the check.</p>
+<h2 id="check-results">Check results</h2>
+<p>Each gate returns:</p>
+<pre><code>{&quot;gate&quot;: &quot;OVR-01&quot;, &quot;result&quot;: &quot;fail&quot;, &quot;findings&quot;: [{&quot;line&quot;: 8, &quot;message&quot;: &quot;The approval for call-2 was not given by a human.&quot;}]}</code></pre>
+<p><code>result</code> is <code>pass</code>, <code>fail</code> or <code>not_applicable</code>. <code>line</code> is the 1-based line of <code>trace.jsonl</code>, or null if the finding is not about one line. A trace or manifest that cannot be read is a <code>fail</code> with a finding. It never crashes the check.</p>
+<h2 id="limits">Limits</h2>
+<p>Evidence files are untrusted. The check refuses input over these limits. Every gate that needs the input then fails with a finding that names the limit. The constants are at the top of <code>agentgates/checks.py</code>.</p>
+<ul>
+<li><code>trace.jsonl</code>: at most 20 MB, at most 1 MB per line and at most 200,000 events.</li>
+<li><code>manifest.json</code>: at most 5 MB.</li>
+<li>Lists and objects in any evidence value: at most 64 levels deep.</li>
+<li>Memory use can be many times the file size, because the parsed events are held in memory. That is why the trace limit is 20 MB.</li>
+<li>A JSON object may not repeat a key. A repeated key is a finding on that line (or on the manifest), and the line is not read, because otherwise the last value would win without notice.</li>
+<li>The trace is split at the line feed character only. A lone carriage return is not a line break, and only spaces, tabs and carriage returns are stripped around a line. Anything else before the object, such as a byte order mark or a no-break space, is a finding for that line.</li>
+<li>Findings: at most 1,000 per gate. After that, one last finding says that more findings were left out.</li>
+<li>REC-04 scans at most 100,000 characters of one argument value, the first and last 50,000. A longer value is a finding, because it was not scanned in full.</li>
+</ul>
+<p>Text from evidence that appears in a finding is cleaned first. Control characters, bidi marks and zero-width characters are shown as <code>\xNN</code> or <code>\uNNNN</code>. Each echoed value is cut to 80 characters, and a double colon is written as a colon, a space and a colon.</p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>This is guidance, not legal advice and not an official source.</p><p>Draft. Some sources not yet checked.</p></div></footer>
+</body>
+</html>

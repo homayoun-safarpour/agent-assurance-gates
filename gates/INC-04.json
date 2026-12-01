@@ -1,0 +1,36 @@
+{
+  "id": "INC-04",
+  "version": 1,
+  "status": "draft",
+  "group": "incidents",
+  "title": "The use of the system is monitored after release",
+  "question": "Is the system's use monitored after release?",
+  "why": "Problems often show up only in real use. Named metrics and a regular review turn that into a habit. A review that happens once a year is too slow to catch a fault that started last month.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 72 (post-market monitoring by providers)", "applies_to": "providers of high-risk AI systems", "checked": true, "relation": "direct", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-72"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with monitoring.metrics and monitoring.review_every_days."
+  },
+  "check": {
+    "summary": "Fails unless monitoring.metrics is a non-empty list of non-empty text and monitoring.review_every_days is a whole number from 1 to 90.",
+    "limits": [
+      "The check reads a declaration; it cannot confirm that the declared practice happens.",
+      "90 days is this project's choice, not a legal figure.",
+      "It checks that metrics are named, not that anyone looks at them."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/INC-04"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "REC-03",
+  "version": 1,
+  "status": "draft",
+  "group": "records",
+  "title": "Records are kept for at least six months",
+  "question": "Are records kept for at least six months?",
+  "why": "A record that is deleted too soon cannot be used to look back at what an agent did. A stated keeping time makes the intention clear and can be checked.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 19(1) (automatically generated logs kept by providers)", "applies_to": "providers of high-risk AI systems", "checked": true, "relation": "direct", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-19"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"},
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 26(6) (logs kept by deployers)", "applies_to": "deployers of high-risk AI systems", "checked": true, "relation": "direct", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with records.retention_days."
+  },
+  "check": {
+    "summary": "Passes if records.retention_days is a whole number of 183 or more. Fails if it is lower, is not a whole number or is missing.",
+    "limits": [
+      "The check reads a declaration; it cannot confirm that the declared practice happens.",
+      "183 days approximates six months and can be shorter than six calendar months. The law also allows a different period set by Union or national law."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/REC-03"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

@@ -1,0 +1,1 @@
+The note argument of the first call holds a secret phrase written as a name, an equals sign and a value. The tool declares note as optional, so only REC-04 fails.

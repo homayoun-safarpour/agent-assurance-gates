@@ -1,0 +1,36 @@
+{
+  "id": "REC-02",
+  "version": 1,
+  "status": "draft",
+  "group": "records",
+  "title": "Every session names the system version and the model it ran on",
+  "question": "Does every session name the system version and the model it ran on?",
+  "why": "If a record does not say which version and which model produced a result, a later review cannot tell what to look at. A session that names a version other than the declared one may come from a build that was never recorded.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 12 (record-keeping)", "applies_to": "high-risk AI systems", "checked": true, "relation": "indirect", "note": "Article 12 has no general rule to record the model and version in every session; Annex IV supports naming the version in the technical documentation.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12", "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-4"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["trace", "manifest"],
+    "description": "A trace.jsonl file whose session_start events carry system_version and model, and a manifest.json with system.version."
+  },
+  "check": {
+    "summary": "Fails if the trace has no session_start. Fails if a session_start has no system_version or no model (each must be non-empty text), or if its system_version differs from system.version in the manifest. Every session is checked, not only the first.",
+    "limits": [
+      "The check compares text; it cannot tell whether the named version is the one that really ran.",
+      "The model name is only checked for being present.",
+      "It trusts the trace; a session that was never logged is not seen."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/REC-02"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

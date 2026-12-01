@@ -1,0 +1,39 @@
+{
+  "id": "TRA-02",
+  "version": 1,
+  "status": "draft",
+  "group": "transparency",
+  "title": "Generated images, audio or video are marked as generated",
+  "question": "Are generated images, audio or video marked as generated?",
+  "why": "People can mistake generated media for a real recording or photo. A machine-readable mark lets others detect that an item was generated. The record should show that the mark was set.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 50(2) (marking of generated content)", "applies_to": "providers of AI systems that generate synthetic audio, image, video or text", "checked": true, "note": "The law asks for marking in a machine-readable format that is detectable; a person may never see it.", "relation": "direct", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["trace"],
+    "description": "A trace.jsonl file whose assistant_message events may carry generated_media and marked, both true or false."
+  },
+  "check": {
+    "summary": "Every assistant_message with generated_media true must have marked true. A generated_media or marked field that is present but is not true or false is a finding. Not applicable if no message has generated_media true.",
+    "limits": [
+      "The check reads a flag in the record; it cannot confirm that the mark is machine-readable or detectable.",
+      "Generated text and the exceptions in Article 50(2) are not judged.",
+      "Disclosure of deep fakes to people is a separate duty, in Article 50(4).",
+      "The check trusts the generated_media and marked fields; it cannot see the media.",
+      "A message that carries generated media but was logged without generated_media is not seen.",
+      "It does not check how the mark was made or whether the user could see it."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/TRA-02"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

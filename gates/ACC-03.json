@@ -1,0 +1,36 @@
+{
+  "id": "ACC-03",
+  "version": 1,
+  "status": "draft",
+  "group": "accuracy",
+  "title": "Robustness was measured and met its bar",
+  "question": "Was robustness measured, and did it meet its bar?",
+  "why": "A system that works on clean cases can fail on noisy or unusual ones. A separate robustness result, with its own bar and a minimum number of cases, shows whether that was tried.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 15 (accuracy, robustness and cybersecurity)", "applies_to": "high-risk AI systems", "checked": true, "relation": "direct", "checked_against": ["https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with an evaluation.robustness block: metric, higher_is_better, threshold, result and n, and with evaluation.min_n."
+  },
+  "check": {
+    "summary": "Fails if evaluation.robustness is missing or has a missing or wrong-typed field, if its n is below evaluation.min_n, or if its result does not meet its own threshold in its own declared direction. Numbers are compared exactly.",
+    "limits": [
+      "The check trusts the numbers in the manifest; it does not run the test again.",
+      "It cannot tell whether the test suits the way the system is disturbed in real use.",
+      "The date of the measurement is not checked here; ACC-01 checks the date of the main evaluation."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/ACC-03"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

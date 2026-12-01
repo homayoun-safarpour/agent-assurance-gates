@@ -1,0 +1,37 @@
+{
+  "id": "ACC-04",
+  "version": 1,
+  "status": "draft",
+  "group": "accuracy",
+  "title": "The weakest group also met the bar",
+  "question": "Does the weakest group also meet the bar?",
+  "why": "An average can hide a group for which the system works badly. Measuring named groups, each on enough cases, shows whether the bar holds for all of them.",
+  "sources": [
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 10(2)(f) (examination of possible biases)", "applies_to": "high-risk AI systems", "checked": true, "relation": "indirect", "note": "The duty is about bias in data; checking that every named group meets one performance bar is an indirect test.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-10"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"},
+    {"kind": "eu-ai-act", "ref": "Regulation (EU) 2024/1689, Article 13(3)(b)(v) (performance as regards specific persons or groups, where appropriate)", "applies_to": "high-risk AI systems", "checked": true, "relation": "indirect", "note": "Article 13 is about what the instructions for use tell deployers about performance for groups; one common bar for every group is this gate's own criterion.", "checked_against": ["https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-13"], "checked_on": "2026-12-01", "checked_by": "one reading against the official text, not a legal review"}
+  ],
+  "evidence": {
+    "needs": ["manifest"],
+    "description": "A manifest.json with an evaluation.groups list of name, n and result, and with the main evaluation threshold, direction and min_n."
+  },
+  "check": {
+    "summary": "Fails if evaluation.groups has fewer than 2 entries, if a group name is empty or is used twice, if a group has a missing or wrong-typed n or result, if a group's n is below evaluation.min_n, or if a group's result does not meet the main threshold of the evaluation in the declared direction. Numbers are compared exactly.",
+    "limits": [
+      "The check trusts the numbers in the manifest; it does not run the test again.",
+      "It only judges the groups the team names; a group that is not listed is not seen.",
+      "It cannot tell whether the groups chosen are the ones that matter for the real use."
+    ]
+  },
+  "examples": {
+    "good": "examples/good",
+    "bad": "examples/bad/ACC-04"
+  },
+  "review": {
+    "last_reviewed": "2026-12-01",
+    "law_checked": false,
+    "note": "Each source shows whether it was checked. Checks are one reading against the official text, not a legal review. No lawyer has reviewed it."
+  },
+  "changes": [
+    {"version": 1, "date": "2026-12-01", "note": "First draft."}
+  ]
+}

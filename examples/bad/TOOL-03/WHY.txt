@@ -1,0 +1,1 @@
+The same lookup_order call was made 4 times in a row, each time with an ok result. The limit is 2 repeats, and the run stays within its call budget.
