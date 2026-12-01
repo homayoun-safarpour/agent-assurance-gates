@@ -497,9 +497,11 @@ def test_pinned_actions_come_from_the_allowed_owner_and_name_their_version():
     """A pin must say which version it is, and only actions of the listed owners may be used.
     The exact commits are not fixed here, so a version update does not need a test change."""
     allowed_owners = {"actions"}
-    text = "
-".join(p.read_text(encoding="utf-8") for p in CI_FILES)
-    lines = [line.strip() for line in text.splitlines() if re.match(r"\s*(?:- )?uses:\s*[^.\s]", line)]
+    lines = []
+    for path in CI_FILES:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if re.match(r"\s*(?:- )?uses:\s*[^.\s]", line):
+                lines.append(line.strip())
     assert lines
     for line in lines:
         match = re.fullmatch(r"(?:- )?uses:\s*([A-Za-z0-9_.-]+)/[A-Za-z0-9_.-]+@[0-9a-f]{40} # v\d+(?:\.\d+){0,2}", line)
