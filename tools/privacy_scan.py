@@ -1,6 +1,7 @@
 """Scan every file of the repository that decodes as UTF-8 text, whatever its name,
 for personal or secret-looking text. Files that do not decode are skipped, and so
-are folders named __pycache__ and .pytest_cache.
+are folders named __pycache__ and .pytest_cache, and the .git folder (git metadata,
+not repository content).
 
 Exit 1 if anything is found. Findings name the file, the line and the kind,
 and never print the matched text.
@@ -24,7 +25,7 @@ PATTERNS = [
     ("private key block", re.compile("-" * 5 + "BEGIN[A-Z ]{0,40}PRIVATE KEY" + "-" * 5)),
 ]
 
-SKIP_DIRS = {"__pycache__", ".pytest_cache"}
+SKIP_DIRS = {"__pycache__", ".pytest_cache", ".git"}
 
 # The one file that holds a planted password on purpose: the bad example of REC-04.
 # The site redacts it, and a scan of the built site has no such exception.
