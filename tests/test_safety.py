@@ -493,14 +493,18 @@ def test_third_party_actions_are_pinned_by_full_commit(path):
         assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+@[0-9a-f]{40}", value), value
 
 
-def test_the_pinned_commits_are_the_expected_ones():
-    text = "\n".join(p.read_text(encoding="utf-8") for p in CI_FILES)
-    for pin in ("actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4",
-                "actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5",
-                "actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5",
-                "actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3",
-                "actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4"):
-        assert pin in text
+def test_pinned_actions_come_from_the_allowed_owner_and_name_their_version():
+    """A pin must say which version it is, and only actions of the listed owners may be used.
+    The exact commits are not fixed here, so a version update does not need a test change."""
+    allowed_owners = {"actions"}
+    text = "
+".join(p.read_text(encoding="utf-8") for p in CI_FILES)
+    lines = [line.strip() for line in text.splitlines() if re.match(r"\s*(?:- )?uses:\s*[^.\s]", line)]
+    assert lines
+    for line in lines:
+        match = re.fullmatch(r"(?:- )?uses:\s*([A-Za-z0-9_.-]+)/[A-Za-z0-9_.-]+@[0-9a-f]{40} # v\d+(?:\.\d+){0,2}", line)
+        assert match, line
+        assert match.group(1) in allowed_owners, line
 
 
 def test_action_validates_the_gates_input_and_uses_env():
