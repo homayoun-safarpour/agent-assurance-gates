@@ -12,6 +12,8 @@ You need Python 3.10 or newer. There are no other dependencies.
 pip install git+https://github.com/homayoun-safarpour/agent-assurance-gates
 ```
 
+Publishing to PyPI is prepared (see [docs/RELEASING.md](docs/RELEASING.md)), but the package is not on PyPI yet. For now, install from GitHub as shown above.
+
 The repository holds a good run and a bad run for every gate in `examples/`. Clone it to get them, or point the commands at your own files.
 
 ```

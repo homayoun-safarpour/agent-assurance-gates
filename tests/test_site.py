@@ -154,6 +154,31 @@ def test_build_writes_every_expected_file(out):
     assert len(html_files(out)) == 4 + len(GATE_IDS)
 
 
+def test_sitemap_lists_exactly_the_built_pages_and_robots_points_to_it(out):
+    import xml.etree.ElementTree as ET
+    base = "https://homayoun-safarpour.github.io/agent-assurance-gates/"
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    root = ET.parse(out / "sitemap.xml").getroot()
+    locs = [u.find("s:loc", ns).text for u in root.findall("s:url", ns)]
+    expected = [base if p.relative_to(out).as_posix() == "index.html" else base + p.relative_to(out).as_posix()
+                for p in html_files(out)]
+    assert sorted(locs) == sorted(expected)
+    assert len(locs) == len(set(locs)) == 4 + len(GATE_IDS)
+    newest = max(g["review"]["last_reviewed"] for g in GATES)
+    assert [u.find("s:lastmod", ns).text for u in root.findall("s:url", ns)] == [newest] * len(locs)
+    robots = (out / "robots.txt").read_text(encoding="utf-8")
+    assert robots == "User-agent: *\nAllow: /\nSitemap: " + base + "sitemap.xml\n"
+
+
+def test_the_build_is_reproducible(out):
+    second = ROOT / "site" / "_test_out_again"
+    try:
+        build.build_site(ROOT, second)
+        assert tree(second) == tree(out)
+    finally:
+        shutil.rmtree(second, ignore_errors=True)
+
+
 def test_build_refuses_a_folder_outside_the_repository():
     with pytest.raises(ValueError):
         build.build_site(ROOT, ROOT)
