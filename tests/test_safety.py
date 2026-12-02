@@ -442,7 +442,8 @@ def test_every_page_has_the_security_metas_and_no_inline_style():
 
 # ------------------------------------------------------------ 6. action and workflows
 
-CI_FILES = [ROOT / "action.yml", ROOT / ".github" / "workflows" / "ci.yml", ROOT / ".github" / "workflows" / "pages.yml"]
+PUBLISH = ROOT / ".github" / "workflows" / "publish.yml"
+CI_FILES = [ROOT / "action.yml", ROOT / ".github" / "workflows" / "ci.yml", ROOT / ".github" / "workflows" / "pages.yml", PUBLISH]
 
 
 def run_blocks(text):
@@ -496,7 +497,7 @@ def test_third_party_actions_are_pinned_by_full_commit(path):
 def test_pinned_actions_come_from_the_allowed_owner_and_name_their_version():
     """A pin must say which version it is, and only actions of the listed owners may be used.
     The exact commits are not fixed here, so a version update does not need a test change."""
-    allowed_owners = {"actions"}
+    allowed_owners = {"actions", "pypa"}
     lines = []
     for path in CI_FILES:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -978,3 +979,28 @@ def test_pages_permissions_are_per_job_and_ci_installs_pinned_tools():
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert "pip install -r requirements-ci.txt" in ci
     assert "pip install pytest jsonschema" not in ci
+
+
+def test_publish_workflow_uses_trusted_publishing_with_least_permissions():
+    text = PUBLISH.read_text(encoding="utf-8")
+    top, jobs = text.split("\njobs:\n", 1)
+    assert re.search(r"^permissions:\n  contents: read$", top, re.M)
+    assert "id-token: write" not in top
+    assert "release:" in top and "types: [published]" in top and "workflow_dispatch:" in top
+    build_job, publish_job = jobs.split("\n  publish:\n", 1)
+    assert "id-token" not in build_job
+    assert re.search(r"^    permissions:\n      id-token: write\n(?!      )", publish_job, re.M)
+    assert publish_job.count("write") == 1
+    assert "needs: build" in publish_job
+    assert "name: pypi" in publish_job and "url: https://pypi.org/p/agent-assurance-gates" in publish_job
+    assert text.count("persist-credentials: false") == text.count("actions/checkout@") == 1
+    assert text.count("timeout-minutes: 10") == 2
+    assert "pypa/gh-action-pypi-publish@" in publish_job
+    assert "build==1.2.2" in build_job
+
+
+def test_publish_workflow_holds_no_password_or_token():
+    # The only allowed "token" is the permission name id-token, which trusted publishing needs.
+    text = PUBLISH.read_text(encoding="utf-8").lower().replace("id-token:", "")
+    for word in ("password", "token:", "secrets."):
+        assert word not in text, word

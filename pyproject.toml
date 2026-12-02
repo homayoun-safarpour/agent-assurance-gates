@@ -9,17 +9,25 @@ description = "24 checks for the record of one tool-using AI agent run, each wit
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-keywords = ["ai-agents", "eu-ai-act", "owasp", "guardrails", "ai-governance", "agent-evaluation"]
+keywords = ["eu-ai-act", "ai-agents", "llm", "agent-evaluation", "owasp", "guardrails", "ai-governance"]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Security",
 ]
 dependencies = []
 
 [project.urls]
 Homepage = "https://homayoun-safarpour.github.io/agent-assurance-gates/"
-Repository = "https://github.com/homayoun-safarpour/agent-assurance-gates"
+Source = "https://github.com/homayoun-safarpour/agent-assurance-gates"
+Issues = "https://github.com/homayoun-safarpour/agent-assurance-gates/issues"
 
 [project.scripts]
 agentgates = "agentgates.cli:main"
