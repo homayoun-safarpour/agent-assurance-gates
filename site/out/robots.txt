@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://homayoun-safarpour.github.io/agent-assurance-gates/sitemap.xml

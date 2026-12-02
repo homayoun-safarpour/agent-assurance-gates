@@ -34,6 +34,7 @@ RELATIONS = {
 }
 RULE = "No gate without a runnable check and a planted failure."
 LICENCE = "Licence: MIT."
+SITE_URL = "https://homayoun-safarpour.github.io/agent-assurance-gates/"
 
 
 def esc(text):
@@ -568,6 +569,21 @@ def _write(out_dir, rel, text, written):
     written.append(rel)
 
 
+def render_sitemap(pages, lastmod):
+    """sitemap.xml: every page with its absolute URL. index.html is the site root."""
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for rel in sorted(pages):
+        loc = SITE_URL if rel == "index.html" else SITE_URL + rel
+        lines.append("  <url><loc>" + esc(loc) + "</loc><lastmod>" + lastmod + "</lastmod></url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def render_robots():
+    return "User-agent: *\nAllow: /\nSitemap: " + SITE_URL + "sitemap.xml\n"
+
+
 def build_site(root, out_dir):
     """Delete and rewrite out_dir, and return the number of files written."""
     root = Path(root).resolve()
@@ -601,6 +617,11 @@ def build_site(root, out_dir):
         prev_gate = gates[index - 1] if index > 0 else None
         next_gate = gates[index + 1] if index + 1 < len(gates) else None
         _write(out_dir, "gates/" + gate["id"] + ".html", render_gate_page(gate, example, prev_gate, next_gate), written)
+    # lastmod is the newest review date in the gate files, so the output stays reproducible.
+    lastmod = max(g["review"]["last_reviewed"] for g in gates)
+    pages = [rel for rel in written if rel.endswith(".html")]
+    _write(out_dir, "sitemap.xml", render_sitemap(pages, lastmod), written)
+    _write(out_dir, "robots.txt", render_robots(), written)
     bundle, index_text = cli.build_outputs(root)
     _write(out_dir, "gates.json", bundle, written)
     _write(out_dir, "llms.txt", index_text, written)
