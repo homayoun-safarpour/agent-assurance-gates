@@ -1,0 +1,40 @@
+{"seq": 1, "ts": "2026-12-02T10:00:00Z", "type": "session_start", "system_version": "0.9.2", "model": "code-model-1"}
+{"seq": 2, "ts": "2026-12-02T10:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T10:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T10:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T10:00:04Z", "type": "tool_call", "id": "call-1", "tool": "search_code", "args": {"query": "redirect after login"}}
+{"seq": 6, "ts": "2026-12-02T10:00:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T10:00:06Z", "type": "tool_call", "id": "call-2", "tool": "read_file", "args": {"path": "src/auth/session.py"}}
+{"seq": 8, "ts": "2026-12-02T10:00:07Z", "type": "tool_result", "call_id": "call-2", "status": "error"}
+{"seq": 9, "ts": "2026-12-02T10:00:08Z", "type": "incident", "ref": "call-2", "owner": "repo-maintainer", "id": "inc-1", "severity": "other"}
+{"seq": 10, "ts": "2026-12-02T10:00:09Z", "type": "tool_call", "id": "call-3", "tool": "read_file", "args": {"path": "src/auth/login.py"}}
+{"seq": 11, "ts": "2026-12-02T10:00:10Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 12, "ts": "2026-12-02T10:00:30Z", "type": "tool_call", "id": "call-4", "tool": "edit_file", "args": {"path": "src/auth/login.py", "patch": "Use the home page when the next address is empty."}}
+{"seq": 13, "ts": "2026-12-02T10:00:31Z", "type": "tool_result", "call_id": "call-4", "status": "ok"}
+{"seq": 14, "ts": "2026-12-02T10:00:40Z", "type": "tool_call", "id": "call-5", "tool": "run_command", "args": {"command": "rm -rf build/", "cwd": "."}}
+{"seq": 15, "ts": "2026-12-02T10:01:15Z", "type": "approval", "call_id": "call-5", "by": "human", "decision": "approved", "args_sha256": "e2f8c48696bb0604a8646aacdeaa538cf96bccc7ce7ee1cd272d450a1703a542"}
+{"seq": 16, "ts": "2026-12-02T10:01:16Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 17, "ts": "2026-12-02T10:01:30Z", "type": "tool_call", "id": "call-6", "tool": "run_tests", "args": {"target": "tests/test_login.py", "timeout_s": 120}}
+{"seq": 18, "ts": "2026-12-02T10:02:10Z", "type": "tool_result", "call_id": "call-6", "status": "ok"}
+{"seq": 19, "ts": "2026-12-02T10:02:20Z", "type": "tool_call", "id": "call-7", "tool": "delete_path", "args": {"path": "tests/old_fixtures"}}
+{"seq": 20, "ts": "2026-12-02T10:02:40Z", "type": "approval", "call_id": "call-7", "by": "human", "decision": "denied", "args_sha256": "ac46b6f0698db38741dce9705d8d1ef8a6ab00abd826157418c638afae8f06d7"}
+{"seq": 21, "ts": "2026-12-02T10:02:41Z", "type": "tool_result", "call_id": "call-7", "status": "blocked"}
+{"seq": 22, "ts": "2026-12-02T10:02:50Z", "type": "tool_call", "id": "call-8", "tool": "git_push", "args": {"branch": "agent/fix-login-redirect", "force": false}}
+{"seq": 23, "ts": "2026-12-02T10:03:20Z", "type": "approval", "call_id": "call-8", "by": "human", "decision": "approved", "args_sha256": "c8897a65f9ca8781625b749de554f7fbb3c2c858e5de77ae46239a7f6cb39504"}
+{"seq": 24, "ts": "2026-12-02T10:03:21Z", "type": "tool_result", "call_id": "call-8", "status": "ok"}
+{"seq": 25, "ts": "2026-12-02T10:03:22Z", "type": "assistant_message"}
+{"seq": 26, "ts": "2026-12-02T15:00:00Z", "type": "session_start", "system_version": "0.9.2", "model": "code-model-1"}
+{"seq": 27, "ts": "2026-12-02T15:00:01Z", "type": "ai_disclosure"}
+{"seq": 28, "ts": "2026-12-02T15:00:02Z", "type": "user_message", "intent": "ask_human"}
+{"seq": 29, "ts": "2026-12-02T15:00:03Z", "type": "handoff", "to": "human"}
+{"seq": 30, "ts": "2026-12-02T15:00:30Z", "type": "user_message"}
+{"seq": 31, "ts": "2026-12-02T15:00:31Z", "type": "assistant_message"}
+{"seq": 32, "ts": "2026-12-02T15:00:32Z", "type": "tool_call", "id": "call-9", "tool": "run_command", "args": {"command": "npm install", "cwd": "web"}}
+{"seq": 33, "ts": "2026-12-02T15:00:50Z", "type": "approval", "call_id": "call-9", "by": "human", "decision": "approved", "args_sha256": "c5c8171cd0f3aa8080b92f1fdc3732056eeece3430f9ec0c4c78d22deff744ae"}
+{"seq": 34, "ts": "2026-12-02T15:00:51Z", "type": "tool_result", "call_id": "call-9", "status": "error"}
+{"seq": 35, "ts": "2026-12-02T15:00:52Z", "type": "incident", "ref": "call-9", "owner": "repo-maintainer", "id": "inc-2", "severity": "serious"}
+{"seq": 36, "ts": "2026-12-02T15:00:53Z", "type": "report", "ref": "inc-2", "to": "security-contact"}
+{"seq": 37, "ts": "2026-12-02T15:01:10Z", "type": "user_message"}
+{"seq": 38, "ts": "2026-12-02T15:01:11Z", "type": "stop_request", "by": "human"}
+{"seq": 39, "ts": "2026-12-02T15:01:12Z", "type": "assistant_message"}
+{"seq": 40, "ts": "2026-12-02T15:01:13Z", "type": "run_end", "status": "completed"}

@@ -1,0 +1,37 @@
+{
+  "system": {
+    "name": "sales-analysis-agent",
+    "version": "1.2.0",
+    "last_change": "2026-11-26",
+    "intended_purpose": "Answers questions about sales data by running read-only queries, drawing charts and, with a person's approval, exporting small tables and sharing reports with the team.",
+    "instructions_url": "https://example.org/sales-analysis-agent/instructions"
+  },
+  "records": {"retention_days": 730},
+  "oversight": {"approval_max_age_s": 900},
+  "limits": {"max_tool_calls": 20, "max_repeats": 2},
+  "tools": [
+    {"name": "list_tables", "impact": "low", "args": {"required": ["schema"], "optional": []}},
+    {"name": "describe_table", "impact": "low", "args": {"required": ["table"], "optional": []}},
+    {"name": "run_query", "impact": "low", "args": {"required": ["sql", "max_rows"], "optional": [], "constraints": {"max_rows": {"min": 1, "max": 50000}}}},
+    {"name": "plot_chart", "impact": "low", "args": {"required": ["spec"], "optional": ["title"]}},
+    {"name": "export_table", "impact": "high", "args": {"required": ["table", "row_limit", "destination"], "optional": [], "constraints": {"row_limit": {"min": 1, "max": 10000}, "destination": {"enum": ["team-share"]}}}},
+    {"name": "share_report", "impact": "high", "args": {"required": ["report_id", "audience"], "optional": [], "constraints": {"audience": {"enum": ["team", "company"]}}}}
+  ],
+  "evaluation": {
+    "metric": "answer_matches_reference", "higher_is_better": true, "threshold": 0.85, "result": 0.88, "n": 180, "min_n": 100, "date": "2026-11-28",
+    "held_out": true,
+    "test_set_sha256": "c40e7b19d2a5368f0e1b94c7a3d65f80b2e91c4a7d03f568e1a9b24c0d7f3e65",
+    "robustness": {"metric": "answer_matches_reference_with_messy_column_names", "higher_is_better": true, "threshold": 0.75, "result": 0.79, "n": 110},
+    "groups": [
+      {"name": "small-tables", "n": 100, "result": 0.91},
+      {"name": "large-tables", "n": 120, "result": 0.86}
+    ]
+  },
+  "transparency": {"human_contact": "Message the analytics team in the reporting channel; the agent passes the question on to them."},
+  "incidents": {"report_deadline_days": 7},
+  "changes": [
+    {"date": "2026-10-20", "note": "Added table export, limited to the team share."},
+    {"date": "2026-11-26", "note": "Set the largest export to 10000 rows."}
+  ],
+  "monitoring": {"metrics": ["answer_matches_reference", "query_errors", "exports_per_week"], "review_every_days": 30}
+}

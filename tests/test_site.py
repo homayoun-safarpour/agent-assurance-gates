@@ -151,7 +151,7 @@ def test_build_writes_every_expected_file(out):
         assert (out / name).is_file(), name
     for gate_id in GATE_IDS:
         assert (out / "gates" / (gate_id + ".html")).is_file(), gate_id
-    assert len(html_files(out)) == 4 + len(GATE_IDS)
+    assert len(html_files(out)) == 5 + len(GATE_IDS)
 
 
 def test_sitemap_lists_exactly_the_built_pages_and_robots_points_to_it(out):
@@ -163,7 +163,8 @@ def test_sitemap_lists_exactly_the_built_pages_and_robots_points_to_it(out):
     expected = [base if p.relative_to(out).as_posix() == "index.html" else base + p.relative_to(out).as_posix()
                 for p in html_files(out)]
     assert sorted(locs) == sorted(expected)
-    assert len(locs) == len(set(locs)) == 4 + len(GATE_IDS)
+    assert len(locs) == len(set(locs)) == 5 + len(GATE_IDS)
+    assert base + "drop-in/index.html" in locs
     newest = max(g["review"]["last_reviewed"] for g in GATES)
     assert [u.find("s:lastmod", ns).text for u in root.findall("s:url", ns)] == [newest] * len(locs)
     robots = (out / "robots.txt").read_text(encoding="utf-8")
@@ -279,7 +280,7 @@ def test_the_law_page_renders_every_entry_and_says_it_is_not_legal_advice(out):
     assert "not legal advice" in text and "can move" in text and "last checked" in text
     assert page.h1 == 1
     for path in html_files(out):
-        assert 'href="' + ("../" if path.parent.name == "gates" else "") + 'law.html"' in path.read_text(encoding="utf-8")
+        assert 'href="' + ("../" if path.parent != out else "") + 'law.html"' in path.read_text(encoding="utf-8")
 
 
 def test_every_page_is_balanced_with_one_h1_and_a_title(out):
@@ -378,6 +379,24 @@ def test_evidence_page_is_the_rendered_document(out):
     text = " ".join(page.text)
     assert "Evidence format" in text and "Required fields by event type" in text
     assert page.h1 == 1
+
+
+def test_drop_in_page_is_the_rendered_readme_and_links_the_general_file(out):
+    page = parse(out / "drop-in" / "index.html")
+    text = " ".join(page.text)
+    assert page.h1 == 1 and "Use it in three steps" in text and "Contribute a new kind" in text
+    hrefs = [v for _, v in page.links]
+    assert "AGENT_GATES.md" in hrefs
+    for kind in ("support-agent", "coding-agent", "data-analysis-agent", "ecommerce-agent", "research-agent", "mcp-agent"):
+        assert "kinds/" + kind + "/AGENT_GATES.md" in hrefs
+        assert (out / "drop-in" / "kinds" / kind / "AGENT_GATES.md").is_file()
+    assert (out / "drop-in" / "AGENT_GATES.md").read_bytes() == (ROOT / "drop-in" / "AGENT_GATES.md").read_bytes()
+    assert not (out / "drop-in" / "README.md").exists()
+
+
+def test_index_links_the_drop_in_page_and_the_general_file(out):
+    hrefs = [v for _, v in parse(out / "index.html").links]
+    assert "drop-in/index.html" in hrefs and "drop-in/AGENT_GATES.md" in hrefs
 
 
 def test_markdown_renderer_handles_the_basics_and_escapes_the_rest():

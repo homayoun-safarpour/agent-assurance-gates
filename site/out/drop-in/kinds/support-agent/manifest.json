@@ -1,0 +1,35 @@
+{
+  "system": {
+    "name": "shop-support-agent",
+    "version": "2.1.0",
+    "last_change": "2026-11-26",
+    "intended_purpose": "Answers customer questions about orders and prepares refunds and confirmation emails for an online shop, with a person approving each refund.",
+    "instructions_url": "https://example.org/shop-support-agent/instructions"
+  },
+  "records": {"retention_days": 400},
+  "oversight": {"approval_max_age_s": 300},
+  "limits": {"max_tool_calls": 12, "max_repeats": 2},
+  "tools": [
+    {"name": "lookup_order", "impact": "low", "args": {"required": ["order_id"], "optional": ["note"]}},
+    {"name": "lookup_customer", "impact": "low", "args": {"required": ["customer_ref"], "optional": []}},
+    {"name": "issue_refund", "impact": "high", "args": {"required": ["order_id", "amount"], "optional": ["reason"], "constraints": {"amount": {"min": 0.01, "max": 100}}}},
+    {"name": "send_customer_email", "impact": "high", "args": {"required": ["ticket_id", "template"], "optional": [], "constraints": {"template": {"enum": ["refund_confirmation", "delay_notice"]}}}}
+  ],
+  "evaluation": {
+    "metric": "correct_resolution_rate", "higher_is_better": true, "threshold": 0.90, "result": 0.93, "n": 240, "min_n": 100, "date": "2026-11-28",
+    "held_out": true,
+    "test_set_sha256": "5d1f0c7a93b24e68a0c1d7e52f4b8a96c3e07d15b2a49f8e6d0c1b73a5e92f40",
+    "robustness": {"metric": "correct_resolution_rate_with_misspelt_input", "higher_is_better": true, "threshold": 0.85, "result": 0.89, "n": 120},
+    "groups": [
+      {"name": "first-time-customers", "n": 130, "result": 0.91},
+      {"name": "returning-customers", "n": 140, "result": 0.94}
+    ]
+  },
+  "transparency": {"human_contact": "Type 'person' in the chat and the case is passed to the support team, who answer within one working day."},
+  "incidents": {"report_deadline_days": 10},
+  "changes": [
+    {"date": "2026-10-12", "note": "Added the refund tool, with a person approving each refund."},
+    {"date": "2026-11-26", "note": "Lowered the largest refund the agent may prepare to 100."}
+  ],
+  "monitoring": {"metrics": ["correct_resolution_rate", "refund_reversals", "handoff_rate"], "review_every_days": 30}
+}

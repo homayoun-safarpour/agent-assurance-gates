@@ -2,6 +2,10 @@
 
 24 checks that a team shipping a tool-using AI agent can run on the record of one agent run, each with a planted failure, each linked to the EU AI Act article or OWASP agentic risk it relates to.
 
+## Drop one file into your repo
+
+Copy [drop-in/AGENT_GATES.md](drop-in/AGENT_GATES.md) into your repository. It tells your coding agent (Claude Code, Codex, Cursor and similar) what to record and when to stop while it builds or runs a tool-using agent, so that one command can check the record afterwards. Files for six kinds of agent are in [drop-in/](drop-in/).
+
 Site: https://homayoun-safarpour.github.io/agent-assurance-gates/ | Gates: https://homayoun-safarpour.github.io/agent-assurance-gates/#gates | Evidence format: https://homayoun-safarpour.github.io/agent-assurance-gates/evidence.html | Law dates: https://homayoun-safarpour.github.io/agent-assurance-gates/law.html
 
 ## Try it in one minute

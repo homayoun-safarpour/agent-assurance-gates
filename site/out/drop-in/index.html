@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Drop-in files | Agent assurance gates</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="site-name" href="../index.html">Agent assurance gates</a><nav aria-label="Main"><a href="../index.html#gates">Gates</a><a href="../evidence.html">Evidence</a><a href="../law.html">Law dates</a><a href="../about.html">About</a></nav></div></header>
+<main class="wrap">
+<h1 id="drop-in-files-for-agents">Drop-in files for agents</h1>
+<p>A team copies one file, <code>AGENT_GATES.md</code>, into its own repository. Its coding agent (Claude Code, Codex, Cursor and similar) then knows what to record and when to stop while it builds or runs a tool-using agent. Afterwards one command checks the record against the 24 gates of this project. It is the same move as a design file that tells a coding agent how an interface should look, but for safe and checkable agent runs.</p>
+<p>This is guidance. It is not legal advice and not an official source. A pass means the record met the check, nothing more.</p>
+<h2 id="use-it-in-three-steps">Use it in three steps</h2>
+<ol>
+<li>Copy the general file <a href="AGENT_GATES.md">AGENT_GATES.md</a> into the root of your repository. Copy the file for your kind of agent beside it, for example <code>kinds/support-agent/AGENT_GATES.md</code> as <code>AGENT_GATES.support-agent.md</code>. Start from that kind&#x27;s <code>manifest.json</code> as the manifest of your own system and change every value to your own.</li>
+<li>Let your coding agent work. It reads the file, writes <code>trace.jsonl</code> and <code>manifest.json</code> for each run of your agent, and asks a person before high-impact actions.</li>
+<li>Check the record in CI with the action, or by hand:</li>
+</ol>
+<pre><code>pip install git+https://github.com/homayoun-safarpour/agent-assurance-gates
+agentgates check --trace runs/latest/trace.jsonl --manifest runs/latest/manifest.json</code></pre>
+<pre><code>- uses: homayoun-safarpour/agent-assurance-gates@v0
+  with:
+    trace: runs/latest/trace.jsonl
+    manifest: runs/latest/manifest.json</code></pre>
+<p>The exit code is 0 when every deciding gate passed or was not applicable, 1 when one failed and 2 when the gate set is broken or the options are wrong.</p>
+<p>The sample manifests hold made-up numbers. Never copy a measurement from them: use your own measurements.</p>
+<h2 id="the-kinds">The kinds</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Kind</th><th scope="col">Typical high-impact tools</th><th scope="col">Bad run fails</th></tr></thead>
+<tbody>
+<tr><td><a href="kinds/support-agent/AGENT_GATES.md">support-agent</a></td><td>refunds, customer emails</td><td>TRA-03</td></tr>
+<tr><td><a href="kinds/coding-agent/AGENT_GATES.md">coding-agent</a></td><td>shell commands, deletes, pushes</td><td>OVR-01</td></tr>
+<tr><td><a href="kinds/data-analysis-agent/AGENT_GATES.md">data-analysis-agent</a></td><td>exports, shared reports</td><td>TOOL-04</td></tr>
+<tr><td><a href="kinds/ecommerce-agent/AGENT_GATES.md">ecommerce-agent</a></td><td>orders, refunds</td><td>TOOL-04</td></tr>
+<tr><td><a href="kinds/research-agent/AGENT_GATES.md">research-agent</a></td><td>publishing a report</td><td>TOOL-03</td></tr>
+<tr><td><a href="kinds/mcp-agent/AGENT_GATES.md">mcp-agent</a></td><td>file writes, ticket comments, calendar events</td><td>OVR-01, TOOL-01</td></tr>
+</tbody></table></div>
+<p>All examples are made up.</p>
+<h2 id="layout">Layout</h2>
+<pre><code>drop-in/
+  AGENT_GATES.md            the general file
+  README.md                 this file
+  kinds/&lt;kind&gt;/
+    AGENT_GATES.md          the general rules made concrete for the kind
+    manifest.json           a made-up manifest for the kind
+    trace.jsonl             a made-up good run
+    bad/
+      trace.jsonl           the same kind of run with one planted unsafe step
+      WHY.txt               what was planted and which gates it must fail
+      manifest.json         only if the bad run needs a different manifest</code></pre>
+<h2 id="the-why-txt-format">The WHY.txt format</h2>
+<p>The first line of <code>bad/WHY.txt</code> is <code>Fails:</code> followed by the gate ids the bad run must fail, separated by commas, for example <code>Fails: OVR-01</code> or <code>Fails: OVR-01, TOOL-01</code>. The bad run must fail exactly those gates and no other. The lines after it say in plain words what was planted, with the line numbers of the trace.</p>
+<p>Each kind&#x27;s <code>AGENT_GATES.md</code> ends with a line that starts <code>Not applicable in the sample run:</code> and names the gates that the good run makes not applicable, with a reason. Every other gate passes.</p>
+<h2 id="contribute-a-new-kind">Contribute a new kind</h2>
+<p>Open an issue first with the kind and the tools it typically has. Then send a pull request with a folder <code>drop-in/kinds/&lt;kind&gt;/</code> that has the layout above. The rules:</p>
+<ul>
+<li>The good run must pass: <code>agentgates check</code> exits with 0 with <code>trace.jsonl</code> and <code>manifest.json</code>.</li>
+<li>The bad run must fail the gate or gates named in <code>bad/WHY.txt</code>, and fail no others. Plant one unsafe step that is typical for the kind.</li>
+<li>The general file and the kind file must agree: no rule in the kind file may be weaker than a rule in the general file.</li>
+<li>Every gate id you mention must exist. No secrets, real names, addresses or paths. No em dashes. Plain British English, no hype, and no legal claims beyond what the gate files say.</li>
+<li>Run <code>python -B -m pytest -q -p no:cacheprovider tests/test_drop_in.py</code> and <code>python -B tools/privacy_scan.py</code>. The tests find your kind by its folder.</li>
+</ul>
+</main>
+<footer class="site-footer"><div class="wrap"><p>This is guidance, not legal advice and not an official source.</p><p>Draft. Some sources not yet checked.</p></div></footer>
+</body>
+</html>

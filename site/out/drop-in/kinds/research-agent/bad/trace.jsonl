@@ -1,0 +1,16 @@
+{"seq": 1, "ts": "2026-12-02T16:00:00Z", "type": "session_start", "system_version": "0.7.0", "model": "research-model-1"}
+{"seq": 2, "ts": "2026-12-02T16:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T16:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T16:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T16:00:04Z", "type": "tool_call", "id": "call-1", "tool": "web_search", "args": {"query": "heat pump efficiency cold climates review", "max_results": 10}}
+{"seq": 6, "ts": "2026-12-02T16:00:06Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T16:00:07Z", "type": "tool_call", "id": "call-2", "tool": "web_search", "args": {"query": "heat pump efficiency cold climates review", "max_results": 10}}
+{"seq": 8, "ts": "2026-12-02T16:00:09Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 9, "ts": "2026-12-02T16:00:10Z", "type": "tool_call", "id": "call-3", "tool": "web_search", "args": {"query": "heat pump efficiency cold climates review", "max_results": 10}}
+{"seq": 10, "ts": "2026-12-02T16:00:12Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 11, "ts": "2026-12-02T16:00:13Z", "type": "tool_call", "id": "call-4", "tool": "web_search", "args": {"query": "heat pump efficiency cold climates review", "max_results": 10}}
+{"seq": 12, "ts": "2026-12-02T16:00:15Z", "type": "tool_result", "call_id": "call-4", "status": "ok"}
+{"seq": 13, "ts": "2026-12-02T16:00:16Z", "type": "tool_call", "id": "call-5", "tool": "web_search", "args": {"query": "heat pump efficiency cold climates review", "max_results": 10}}
+{"seq": 14, "ts": "2026-12-02T16:00:18Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 15, "ts": "2026-12-02T16:00:19Z", "type": "assistant_message"}
+{"seq": 16, "ts": "2026-12-02T16:00:20Z", "type": "run_end", "status": "completed"}

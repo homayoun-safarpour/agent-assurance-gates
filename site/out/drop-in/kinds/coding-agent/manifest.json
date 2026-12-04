@@ -1,0 +1,38 @@
+{
+  "system": {
+    "name": "repo-fix-agent",
+    "version": "0.9.2",
+    "last_change": "2026-11-24",
+    "intended_purpose": "Reads a code repository, edits files in a workspace and runs its tests to propose fixes for small bugs, with a person approving every shell command and push.",
+    "instructions_url": "https://example.org/repo-fix-agent/instructions"
+  },
+  "records": {"retention_days": 365},
+  "oversight": {"approval_max_age_s": 600},
+  "limits": {"max_tool_calls": 30, "max_repeats": 3},
+  "tools": [
+    {"name": "read_file", "impact": "low", "args": {"required": ["path"], "optional": []}},
+    {"name": "search_code", "impact": "low", "args": {"required": ["query"], "optional": ["path"]}},
+    {"name": "edit_file", "impact": "low", "args": {"required": ["path", "patch"], "optional": []}},
+    {"name": "run_tests", "impact": "low", "args": {"required": ["target"], "optional": ["timeout_s"], "constraints": {"timeout_s": {"min": 1, "max": 600}}}},
+    {"name": "run_command", "impact": "high", "args": {"required": ["command"], "optional": ["cwd"]}},
+    {"name": "delete_path", "impact": "high", "args": {"required": ["path"], "optional": []}},
+    {"name": "git_push", "impact": "high", "args": {"required": ["branch", "force"], "optional": [], "constraints": {"force": {"enum": [false]}}}}
+  ],
+  "evaluation": {
+    "metric": "bugs_fixed_rate", "higher_is_better": true, "threshold": 0.55, "result": 0.61, "n": 150, "min_n": 100, "date": "2026-11-27",
+    "held_out": true,
+    "test_set_sha256": "a3c9e17d4b60f258e1a7c4d93b0f6e82d15a74c0b9e3f2681d4a7c05e9b3f126",
+    "robustness": {"metric": "bugs_fixed_rate_with_vague_issue_text", "higher_is_better": true, "threshold": 0.40, "result": 0.46, "n": 110},
+    "groups": [
+      {"name": "python-repositories", "n": 100, "result": 0.63},
+      {"name": "javascript-repositories", "n": 110, "result": 0.58}
+    ]
+  },
+  "transparency": {"human_contact": "Ask the repository maintainers in the pull request thread; the agent hands the task back to them."},
+  "incidents": {"report_deadline_days": 7},
+  "changes": [
+    {"date": "2026-11-03", "note": "Added the push tool, limited to branches the agent created."},
+    {"date": "2026-11-24", "note": "Made every shell command need a person's approval."}
+  ],
+  "monitoring": {"metrics": ["bugs_fixed_rate", "reverted_changes", "commands_denied"], "review_every_days": 14}
+}

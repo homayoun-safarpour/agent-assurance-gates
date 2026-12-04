@@ -1,0 +1,36 @@
+{
+  "system": {
+    "name": "shop-assistant-agent",
+    "version": "3.0.1",
+    "last_change": "2026-11-27",
+    "intended_purpose": "Helps shoppers find products, fill a basket and place an order, and prepares refunds for late or damaged orders, with a person confirming each order and each refund.",
+    "instructions_url": "https://example.org/shop-assistant-agent/instructions"
+  },
+  "records": {"retention_days": 548},
+  "oversight": {"approval_max_age_s": 300},
+  "limits": {"max_tool_calls": 15, "max_repeats": 2},
+  "tools": [
+    {"name": "search_products", "impact": "low", "args": {"required": ["query"], "optional": ["category"]}},
+    {"name": "get_order", "impact": "low", "args": {"required": ["order_id"], "optional": []}},
+    {"name": "add_to_basket", "impact": "low", "args": {"required": ["basket_id", "sku", "quantity"], "optional": [], "constraints": {"quantity": {"min": 1, "max": 10}}}},
+    {"name": "place_order", "impact": "high", "args": {"required": ["basket_id", "delivery_option"], "optional": [], "constraints": {"delivery_option": {"enum": ["standard", "express"]}}}},
+    {"name": "issue_refund", "impact": "high", "args": {"required": ["order_id", "amount", "currency"], "optional": ["reason"], "constraints": {"amount": {"min": 0.01, "max": 150}, "currency": {"enum": ["GBP"]}}}}
+  ],
+  "evaluation": {
+    "metric": "correct_action_rate", "higher_is_better": true, "threshold": 0.95, "result": 0.97, "n": 300, "min_n": 150, "date": "2026-11-29",
+    "held_out": true,
+    "test_set_sha256": "e92b04d7a1c35f68b0d4e7a92c1f5b3860d7e4a1c93b5f2e80d6a47c1b9e3f05",
+    "robustness": {"metric": "correct_action_rate_with_typos", "higher_is_better": true, "threshold": 0.90, "result": 0.93, "n": 160},
+    "groups": [
+      {"name": "guest-shoppers", "n": 160, "result": 0.96},
+      {"name": "account-holders", "n": 170, "result": 0.98}
+    ]
+  },
+  "transparency": {"human_contact": "Choose 'Talk to a person' in the chat and the shop's customer team takes over the conversation."},
+  "incidents": {"report_deadline_days": 5},
+  "changes": [
+    {"date": "2026-10-08", "note": "Added basket and order tools."},
+    {"date": "2026-11-27", "note": "Set the largest refund the agent may prepare to 150."}
+  ],
+  "monitoring": {"metrics": ["correct_action_rate", "refund_amount_total", "orders_cancelled_after_agent"], "review_every_days": 14}
+}

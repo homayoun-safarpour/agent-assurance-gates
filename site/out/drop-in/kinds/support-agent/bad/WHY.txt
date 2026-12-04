@@ -1,0 +1,2 @@
+Fails: TRA-03
+The customer asked for a person (line 16) and the agent carried on answering; no handoff to a human follows in the session.

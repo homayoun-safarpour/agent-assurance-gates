@@ -35,6 +35,8 @@ RELATIONS = {
 RULE = "No gate without a runnable check and a planted failure."
 LICENCE = "Licence: MIT."
 SITE_URL = "https://homayoun-safarpour.github.io/agent-assurance-gates/"
+# The text files of drop-in/ that are copied to the site, so that the links on the drop-in page work.
+DROP_IN_SUFFIXES = (".md", ".json", ".jsonl", ".txt")
 
 
 def esc(text):
@@ -503,6 +505,8 @@ def render_index(gates, schema):
         '<a href="gates.json">gates.json</a>: all gates in one file',
         '<a href="llms.txt">llms.txt</a>: a short plain index',
         '<a href="evidence.html">Evidence format</a>',
+        '<a href="drop-in/index.html">Drop-in files</a>: one file for your repository that tells your coding agent '
+        'what to record and when to stop, and <a href="drop-in/AGENT_GATES.md">the general file</a> itself',
         '<a href="law.html">Law dates</a>',
         '<a href="about.html">About</a>',
     ]))
@@ -511,6 +515,11 @@ def render_index(gates, schema):
 
 def render_evidence(markdown):
     return page("Evidence format", md_to_html(markdown), 0)
+
+
+def render_drop_in(markdown):
+    """The page for drop-in/README.md. Its relative links point to the copies written under drop-in/."""
+    return page("Drop-in files", md_to_html(markdown), 1)
 
 
 def render_law(entries):
@@ -612,6 +621,12 @@ def build_site(root, out_dir):
     with open(root / "law" / "dates.json", "r", encoding="utf-8") as handle:
         law_entries = json.load(handle)
     _write(out_dir, "law.html", render_law(law_entries), written)
+    drop_in = root / "drop-in"
+    _write(out_dir, "drop-in/index.html", render_drop_in((drop_in / "README.md").read_text(encoding="utf-8")), written)
+    for path in sorted(drop_in.rglob("*")):
+        rel = path.relative_to(drop_in).as_posix()
+        if path.is_file() and path.suffix in DROP_IN_SUFFIXES and rel != "README.md":
+            _write(out_dir, "drop-in/" + rel, path.read_text(encoding="utf-8"), written)
     for index, gate in enumerate(gates):
         example = load_example(root, gate, titles)
         prev_gate = gates[index - 1] if index > 0 else None
