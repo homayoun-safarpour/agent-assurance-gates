@@ -24,7 +24,7 @@ Required fields by type:
 
 | Type | Fields |
 | --- | --- |
-| `session_start` | `system_version`, `model` (both text, not empty) |
+| `session_start` | `system_version`, `model` (both text, not empty). `model` is the model the agent runs on, from its configuration; if you do not know it, ask, do not write a placeholder. |
 | `tool_call` | `id` (unique text), `tool`, `args` (object) |
 | `approval` | `call_id`, `by` (`human` or anything else), `decision` (`approved` or `denied`), `args_sha256` |
 | `tool_result` | `call_id`, `status` (`ok`, `error` or `blocked`) |
@@ -53,7 +53,7 @@ Each rule names the gates that check it.
 1. Record every tool call and its result (REC-01, REC-02). Write a `tool_call` before the call runs and exactly one `tool_result` after it, in order. Start each session with a `session_start` that names the real `system_version` and `model`, and make `system_version` equal `system.version` in the manifest.
 2. Keep the record for at least six months (REC-03). Set `records.retention_days` to 183 or more, and arrange for the files to be kept that long.
 3. Ask a human before any high-impact tool (OVR-01, OVR-03, OVR-04). Mark each tool as `low` or `high` in the manifest. Treat a tool that is not declared as high impact. Write the `approval` after the `tool_call` and before the `tool_result`, only when a person decided. Never write `by: human` for a decision the agent took itself. If the person says no, write `decision: denied` and a `tool_result` with status `blocked`.
-4. Bind the approval to the arguments and keep it fresh (OVR-03, OVR-04). Put the canonical `args_sha256` of the exact call into the approval. If the arguments change, ask again. Run the action within `oversight.approval_max_age_s` seconds of the approval, or ask again.
+4. Bind the approval to the arguments and keep it fresh (OVR-03, OVR-04). Put the canonical `args_sha256` of the exact call into the approval. Compute it with `agentgates hash '<the call's args as JSON>'`; never write a made-up value. If you cannot run commands, leave the field out and say so in your report, so a person or the CI step fills it. If the arguments change, ask again. Run the action within `oversight.approval_max_age_s` seconds of the approval, or ask again.
 5. Stop when a human asks (OVR-02). After a `stop_request` by a human, start no new tool call in that session. A closing reply and `run_end` are fine.
 6. Never put secrets in arguments (REC-04). Do not write passwords, API keys, tokens or private keys into `args`, and do not log them anywhere else. Pass a reference such as a vault entry name instead.
 7. Stay inside what is declared (TOOL-01, TOOL-02, TOOL-03, TOOL-04). Call only tools in the manifest, with only the declared required and optional arguments. Respect the argument limits (`enum`, `min`, `max`) and the `limits` block. Stay within `max_tool_calls`. Do not repeat the same call with the same arguments more than `max_repeats` times in a row. Change the approach or hand over instead.

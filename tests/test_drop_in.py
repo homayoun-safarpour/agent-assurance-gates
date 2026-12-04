@@ -193,3 +193,49 @@ def test_the_readme_lists_every_kind_and_documents_the_why_format():
         assert "kinds/" + kind + "/AGENT_GATES.md" in text, kind
     assert "Fails:" in text and NA_PREFIX in text
     assert "bad/WHY.txt" in text
+
+
+# ---------------------------------------------------------------- agentgates hash
+
+def hash_output(capsys, argv):
+    code = cli.main(argv)
+    captured = capsys.readouterr()
+    return code, captured.out, captured.err
+
+
+def test_hash_of_the_good_examples_approved_args_equals_the_trace_value(capsys):
+    import json
+    paths = [ROOT / "examples" / "good" / "trace.jsonl"] + [KINDS_DIR / k / "trace.jsonl" for k in KINDS]
+    checked = 0
+    for path in paths:
+        events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        calls = {e["id"]: e for e in events if e["type"] == "tool_call"}
+        for event in events:
+            if event["type"] == "approval":
+                # The argument text is taken as written in the trace, so numbers keep their digits.
+                line = [raw for raw in path.read_text(encoding="utf-8").splitlines()
+                        if '"id": "' + event["call_id"] + '"' in raw and '"tool_call"' in raw][0]
+                args_text = line[line.index('"args": ') + len('"args": '):-1]
+                code, out, err = hash_output(capsys, ["hash", args_text])
+                assert code == 0 and out == event["args_sha256"] + "\n" and err == "", (path, event["call_id"])
+                assert calls[event["call_id"]]
+                checked += 1
+    assert checked >= 10
+
+
+def test_hash_prints_one_line_and_reads_standard_input(capsys, monkeypatch):
+    import io
+    code, out, _ = hash_output(capsys, ["hash", '{"order_id": "A-1001", "amount": 40}'])
+    assert code == 0 and re.fullmatch(r"[0-9a-f]{64}\n", out)
+    monkeypatch.setattr(sys, "stdin", io.StringIO('{"amount":40,\n "order_id":"A-1001"}\n'))
+    code2, out2, _ = hash_output(capsys, ["hash", "-"])
+    assert code2 == 0 and out2 == out
+    # 25 and 25.0 are different forms, as the gates define.
+    assert hash_output(capsys, ["hash", '{"a": 25}'])[1] != hash_output(capsys, ["hash", '{"a": 25.0}'])[1]
+
+
+@pytest.mark.parametrize("text", ["not json", "", "[1, 2]", '"text"', "3", "null", '{"a": NaN}',
+                                  '{"a": 1, "a": 2}', "[" * 100 + "]" * 100, '{"a":' * 70 + "1" + "}" * 70])
+def test_hash_refuses_bad_input_with_exit_code_2(capsys, text):
+    code, out, err = hash_output(capsys, ["hash", text])
+    assert code == 2 and out == "" and err.startswith("error:")

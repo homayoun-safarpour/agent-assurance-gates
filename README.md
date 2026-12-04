@@ -135,6 +135,7 @@ From a clone of this repository:
 ```
 python -m agentgates validate     # check every gate file, its check and its examples
 python -m agentgates check ...    # run the gates on one run record
+python -m agentgates hash '{"amount":40,"order_id":"A-1001"}'   # print the args_sha256 of tool arguments
 python -m agentgates build        # write gates.json, llms.txt and the package data
 python -m agentgates site         # write the static site to site/out
 python -m pytest -q -p no:cacheprovider

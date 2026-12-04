@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 from . import checks, validate
@@ -325,6 +326,28 @@ def cmd_build(args):
     return 0
 
 
+def cmd_hash(args):
+    """Print the args_sha256 of a JSON object, computed exactly as the gates compute it."""
+    text = sys.stdin.read() if args.json_text == "-" else args.json_text
+    try:
+        # The same reading as the trace: exact numbers, no NaN or Infinity, no repeated key.
+        value = json.loads(text, parse_float=Decimal, parse_constant=checks._reject_constant,
+                           object_pairs_hook=checks._no_duplicates)
+    except (ValueError, RecursionError, ArithmeticError):
+        print("error: the input is not valid JSON (a repeated key, NaN and Infinity are not accepted)", file=sys.stderr)
+        return 2
+    if not isinstance(value, dict) or checks._too_deep(value):
+        print("error: the input must be one JSON object, nested at most " + str(checks.MAX_DEPTH) + " levels",
+              file=sys.stderr)
+        return 2
+    digest = checks.args_sha256(value)
+    if digest is None:
+        print("error: the arguments cannot be put in canonical form", file=sys.stderr)
+        return 2
+    print(digest)
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="agentgates", description="Assurance gates for tool-using AI agents.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -336,6 +359,10 @@ def main(argv=None):
     check.add_argument("--only", default="", metavar="ID,ID",
                        help="only these gates decide the exit code (comma-separated gate ids); empty means all")
     check.set_defaults(func=cmd_check)
+    hash_parser = sub.add_parser("hash", help="print the args_sha256 of the arguments of a tool call")
+    hash_parser.add_argument("json_text", metavar="JSON",
+                             help="the arguments as one JSON object, or - to read it from standard input")
+    hash_parser.set_defaults(func=cmd_hash)
     sub.add_parser("build", help="write gates.json and llms.txt").set_defaults(func=cmd_build)
     sub.add_parser("site", help="write the static site to site/out").set_defaults(func=cmd_site)
     args = parser.parse_args(argv)

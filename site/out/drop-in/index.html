@@ -17,7 +17,7 @@
 <h2 id="use-it-in-three-steps">Use it in three steps</h2>
 <ol>
 <li>Copy the general file <a href="AGENT_GATES.md">AGENT_GATES.md</a> into the root of your repository. Copy the file for your kind of agent beside it, for example <code>kinds/support-agent/AGENT_GATES.md</code> as <code>AGENT_GATES.support-agent.md</code>. Start from that kind&#x27;s <code>manifest.json</code> as the manifest of your own system and change every value to your own.</li>
-<li>Let your coding agent work. It reads the file, writes <code>trace.jsonl</code> and <code>manifest.json</code> for each run of your agent, and asks a person before high-impact actions.</li>
+<li>Let your coding agent work. It reads the file, writes <code>trace.jsonl</code> and <code>manifest.json</code> for each run of your agent, and asks a person before high-impact actions. For each approval it takes the hash of the call&#x27;s arguments from <code>agentgates hash &#x27;&lt;the args as JSON&gt;&#x27;</code>, and it never invents one.</li>
 <li>Check the record in CI with the action, or by hand:</li>
 </ol>
 <pre><code>pip install git+https://github.com/homayoun-safarpour/agent-assurance-gates

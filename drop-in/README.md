@@ -7,7 +7,7 @@ This is guidance. It is not legal advice and not an official source. A pass mean
 ## Use it in three steps
 
 1. Copy the general file [AGENT_GATES.md](AGENT_GATES.md) into the root of your repository. Copy the file for your kind of agent beside it, for example `kinds/support-agent/AGENT_GATES.md` as `AGENT_GATES.support-agent.md`. Start from that kind's `manifest.json` as the manifest of your own system and change every value to your own.
-2. Let your coding agent work. It reads the file, writes `trace.jsonl` and `manifest.json` for each run of your agent, and asks a person before high-impact actions.
+2. Let your coding agent work. It reads the file, writes `trace.jsonl` and `manifest.json` for each run of your agent, and asks a person before high-impact actions. For each approval it takes the hash of the call's arguments from `agentgates hash '<the args as JSON>'`, and it never invents one.
 3. Check the record in CI with the action, or by hand:
 
 ```
