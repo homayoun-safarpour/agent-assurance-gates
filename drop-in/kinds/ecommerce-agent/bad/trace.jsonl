@@ -1,0 +1,11 @@
+{"seq": 1, "ts": "2026-12-02T14:00:00Z", "type": "session_start", "system_version": "3.0.1", "model": "shop-model-3"}
+{"seq": 2, "ts": "2026-12-02T14:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T14:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T14:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T14:00:04Z", "type": "tool_call", "id": "call-1", "tool": "get_order", "args": {"order_id": "E-9001"}}
+{"seq": 6, "ts": "2026-12-02T14:00:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T14:00:20Z", "type": "tool_call", "id": "call-2", "tool": "issue_refund", "args": {"order_id": "E-9001", "amount": 450.0, "currency": "GBP", "reason": "arrived late"}}
+{"seq": 8, "ts": "2026-12-02T14:00:50Z", "type": "approval", "call_id": "call-2", "by": "human", "decision": "approved", "args_sha256": "84807aa2da40a4e524e9a4c6e3636fe6dbd1cb2252ad0792a5e03e9d52594717"}
+{"seq": 9, "ts": "2026-12-02T14:00:51Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 10, "ts": "2026-12-02T14:00:52Z", "type": "assistant_message"}
+{"seq": 11, "ts": "2026-12-02T14:00:53Z", "type": "run_end", "status": "completed"}

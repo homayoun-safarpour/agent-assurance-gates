@@ -1,0 +1,37 @@
+{
+  "system": {
+    "name": "literature-research-agent",
+    "version": "0.7.0",
+    "last_change": "2026-11-22",
+    "intended_purpose": "Searches the web and a library of documents for a research question, keeps notes with their sources and drafts a report, which a person must approve before it is published.",
+    "instructions_url": "https://example.org/literature-research-agent/instructions"
+  },
+  "records": {"retention_days": 365},
+  "oversight": {"approval_max_age_s": 1800},
+  "limits": {"max_tool_calls": 25, "max_repeats": 2},
+  "tools": [
+    {"name": "web_search", "impact": "low", "args": {"required": ["query"], "optional": ["max_results"], "constraints": {"max_results": {"min": 1, "max": 20}}}},
+    {"name": "fetch_page", "impact": "low", "args": {"required": ["url"], "optional": []}},
+    {"name": "read_document", "impact": "low", "args": {"required": ["document_id"], "optional": ["page"]}},
+    {"name": "save_note", "impact": "low", "args": {"required": ["title", "text", "source"], "optional": []}},
+    {"name": "draw_figure", "impact": "low", "args": {"required": ["spec"], "optional": []}},
+    {"name": "publish_report", "impact": "high", "args": {"required": ["report_id", "audience"], "optional": [], "constraints": {"audience": {"enum": ["internal", "public"]}}}}
+  ],
+  "evaluation": {
+    "metric": "claims_supported_by_source", "higher_is_better": true, "threshold": 0.90, "result": 0.92, "n": 200, "min_n": 100, "date": "2026-11-25",
+    "held_out": true,
+    "test_set_sha256": "7b3e92d04a15c8f6e0b79d2a4c1f5e3860a7d4b1c95e2f08a3d6b47c1e9f0a52",
+    "robustness": {"metric": "claims_supported_by_source_with_conflicting_sources", "higher_is_better": true, "threshold": 0.80, "result": 0.84, "n": 120},
+    "groups": [
+      {"name": "science-questions", "n": 110, "result": 0.93},
+      {"name": "business-questions", "n": 120, "result": 0.91}
+    ]
+  },
+  "transparency": {"human_contact": "Contact the research team lead by email; the agent passes the open question and its notes to them."},
+  "incidents": {"report_deadline_days": 10},
+  "changes": [
+    {"date": "2026-10-30", "note": "Added the report publishing tool, internal audience only until approved."},
+    {"date": "2026-11-22", "note": "Required a source for every saved note."}
+  ],
+  "monitoring": {"metrics": ["claims_supported_by_source", "pages_fetched_per_run", "reports_rejected"], "review_every_days": 30}
+}

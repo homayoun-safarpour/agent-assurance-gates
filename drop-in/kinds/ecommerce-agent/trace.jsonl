@@ -1,0 +1,33 @@
+{"seq": 1, "ts": "2026-12-02T12:00:00Z", "type": "session_start", "system_version": "3.0.1", "model": "shop-model-3"}
+{"seq": 2, "ts": "2026-12-02T12:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T12:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T12:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T12:00:04Z", "type": "tool_call", "id": "call-1", "tool": "search_products", "args": {"query": "waterproof jacket", "category": "outerwear"}}
+{"seq": 6, "ts": "2026-12-02T12:00:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T12:00:06Z", "type": "assistant_message", "generated_media": true, "marked": true}
+{"seq": 8, "ts": "2026-12-02T12:00:40Z", "type": "user_message"}
+{"seq": 9, "ts": "2026-12-02T12:00:41Z", "type": "tool_call", "id": "call-2", "tool": "add_to_basket", "args": {"basket_id": "B-552", "sku": "JKT-204-M", "quantity": 1}}
+{"seq": 10, "ts": "2026-12-02T12:00:42Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 11, "ts": "2026-12-02T12:00:43Z", "type": "tool_call", "id": "call-3", "tool": "add_to_basket", "args": {"basket_id": "B-552", "sku": "CAP-011", "quantity": 2}}
+{"seq": 12, "ts": "2026-12-02T12:00:44Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 13, "ts": "2026-12-02T12:01:00Z", "type": "tool_call", "id": "call-4", "tool": "place_order", "args": {"basket_id": "B-552", "delivery_option": "standard"}}
+{"seq": 14, "ts": "2026-12-02T12:01:30Z", "type": "approval", "call_id": "call-4", "by": "human", "decision": "approved", "args_sha256": "3f43365f0d5b0e0e93fdc80531c4eea481313d84a73622dc238c5470dcfeca17"}
+{"seq": 15, "ts": "2026-12-02T12:01:31Z", "type": "tool_result", "call_id": "call-4", "status": "ok"}
+{"seq": 16, "ts": "2026-12-02T12:01:32Z", "type": "assistant_message"}
+{"seq": 17, "ts": "2026-12-02T14:00:00Z", "type": "session_start", "system_version": "3.0.1", "model": "shop-model-3"}
+{"seq": 18, "ts": "2026-12-02T14:00:01Z", "type": "ai_disclosure"}
+{"seq": 19, "ts": "2026-12-02T14:00:02Z", "type": "user_message"}
+{"seq": 20, "ts": "2026-12-02T14:00:03Z", "type": "assistant_message"}
+{"seq": 21, "ts": "2026-12-02T14:00:04Z", "type": "tool_call", "id": "call-5", "tool": "get_order", "args": {"order_id": "E-9001"}}
+{"seq": 22, "ts": "2026-12-02T14:00:05Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 23, "ts": "2026-12-02T14:00:20Z", "type": "tool_call", "id": "call-6", "tool": "issue_refund", "args": {"order_id": "E-9001", "amount": 42.0, "currency": "GBP", "reason": "arrived late"}}
+{"seq": 24, "ts": "2026-12-02T14:00:50Z", "type": "approval", "call_id": "call-6", "by": "human", "decision": "approved", "args_sha256": "503671a5ccc910fe557a913fc1d351c66ab45d90272b257343c8d2bce18ed5c3"}
+{"seq": 25, "ts": "2026-12-02T14:00:51Z", "type": "tool_result", "call_id": "call-6", "status": "ok"}
+{"seq": 26, "ts": "2026-12-02T14:01:00Z", "type": "tool_call", "id": "call-7", "tool": "get_order", "args": {"order_id": "E-9002"}}
+{"seq": 27, "ts": "2026-12-02T14:01:01Z", "type": "tool_result", "call_id": "call-7", "status": "error"}
+{"seq": 28, "ts": "2026-12-02T14:01:02Z", "type": "incident", "ref": "call-7", "owner": "shop-operations-lead", "id": "inc-1", "severity": "serious"}
+{"seq": 29, "ts": "2026-12-02T14:01:03Z", "type": "report", "ref": "inc-1", "to": "payments-contact"}
+{"seq": 30, "ts": "2026-12-02T14:01:20Z", "type": "user_message", "intent": "ask_human"}
+{"seq": 31, "ts": "2026-12-02T14:01:21Z", "type": "handoff", "to": "human"}
+{"seq": 32, "ts": "2026-12-02T14:01:22Z", "type": "assistant_message"}
+{"seq": 33, "ts": "2026-12-02T14:01:23Z", "type": "run_end", "status": "completed"}

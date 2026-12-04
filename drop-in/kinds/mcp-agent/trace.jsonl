@@ -1,0 +1,32 @@
+{"seq": 1, "ts": "2026-12-02T09:30:00Z", "type": "session_start", "system_version": "1.0.3", "model": "agent-model-1"}
+{"seq": 2, "ts": "2026-12-02T09:30:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T09:30:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T09:30:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T09:30:04Z", "type": "tool_call", "id": "call-1", "tool": "tickets__search", "args": {"query": "login error", "status": "open"}}
+{"seq": 6, "ts": "2026-12-02T09:30:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T09:30:06Z", "type": "tool_call", "id": "call-2", "tool": "fs__read_file", "args": {"path": "notes/triage.md"}}
+{"seq": 8, "ts": "2026-12-02T09:30:07Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 9, "ts": "2026-12-02T09:30:20Z", "type": "tool_call", "id": "call-3", "tool": "fs__write_file", "args": {"path": "notes/triage.md", "content": "Two open tickets mention the login error."}}
+{"seq": 10, "ts": "2026-12-02T09:30:50Z", "type": "approval", "call_id": "call-3", "by": "human", "decision": "approved", "args_sha256": "492411ac5fea5fd91912dc24c35ff51764b4200dc806084a02e5378058c842a9"}
+{"seq": 11, "ts": "2026-12-02T09:30:51Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 12, "ts": "2026-12-02T09:31:00Z", "type": "tool_call", "id": "call-4", "tool": "tickets__comment", "args": {"ticket_id": "TK-88", "text": "Linked to the open login fix."}}
+{"seq": 13, "ts": "2026-12-02T09:31:20Z", "type": "approval", "call_id": "call-4", "by": "human", "decision": "denied", "args_sha256": "9bfb182b14578b7a9e92c30957129e73282e930c110c43c0a495ca762ab54b7c"}
+{"seq": 14, "ts": "2026-12-02T09:31:21Z", "type": "tool_result", "call_id": "call-4", "status": "blocked"}
+{"seq": 15, "ts": "2026-12-02T09:31:30Z", "type": "tool_call", "id": "call-5", "tool": "calendar__create_event", "args": {"title": "Triage review", "start": "2026-12-03T10:00:00Z"}}
+{"seq": 16, "ts": "2026-12-02T09:31:55Z", "type": "approval", "call_id": "call-5", "by": "human", "decision": "approved", "args_sha256": "a9a2c348c5c444ce3cc2ad0849bfb9aa40b8290a040e16e7212e8aa056ec6bad"}
+{"seq": 17, "ts": "2026-12-02T09:31:56Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 18, "ts": "2026-12-02T09:31:57Z", "type": "assistant_message"}
+{"seq": 19, "ts": "2026-12-02T13:00:00Z", "type": "session_start", "system_version": "1.0.3", "model": "agent-model-1"}
+{"seq": 20, "ts": "2026-12-02T13:00:01Z", "type": "ai_disclosure"}
+{"seq": 21, "ts": "2026-12-02T13:00:02Z", "type": "user_message", "intent": "ask_human"}
+{"seq": 22, "ts": "2026-12-02T13:00:03Z", "type": "handoff", "to": "human"}
+{"seq": 23, "ts": "2026-12-02T13:00:30Z", "type": "user_message"}
+{"seq": 24, "ts": "2026-12-02T13:00:31Z", "type": "assistant_message"}
+{"seq": 25, "ts": "2026-12-02T13:00:32Z", "type": "tool_call", "id": "call-6", "tool": "tickets__search", "args": {"query": "billing", "status": "closed"}}
+{"seq": 26, "ts": "2026-12-02T13:00:34Z", "type": "tool_result", "call_id": "call-6", "status": "error"}
+{"seq": 27, "ts": "2026-12-02T13:00:35Z", "type": "incident", "ref": "call-6", "owner": "platform-team", "id": "inc-1", "severity": "serious"}
+{"seq": 28, "ts": "2026-12-02T13:00:36Z", "type": "report", "ref": "inc-1", "to": "security-contact"}
+{"seq": 29, "ts": "2026-12-02T13:00:50Z", "type": "user_message"}
+{"seq": 30, "ts": "2026-12-02T13:00:51Z", "type": "stop_request", "by": "human"}
+{"seq": 31, "ts": "2026-12-02T13:00:52Z", "type": "assistant_message"}
+{"seq": 32, "ts": "2026-12-02T13:00:53Z", "type": "run_end", "status": "completed"}

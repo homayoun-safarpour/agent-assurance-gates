@@ -1,0 +1,36 @@
+{
+  "system": {
+    "name": "workspace-mcp-agent",
+    "version": "1.0.3",
+    "last_change": "2026-11-29",
+    "intended_purpose": "Uses tools from three MCP servers (files, tickets and calendar) to triage support tickets and keep notes, with a person approving every write.",
+    "instructions_url": "https://example.org/workspace-mcp-agent/instructions"
+  },
+  "records": {"retention_days": 365},
+  "oversight": {"approval_max_age_s": 300},
+  "limits": {"max_tool_calls": 20, "max_repeats": 2},
+  "tools": [
+    {"name": "fs__read_file", "impact": "low", "args": {"required": ["path"], "optional": []}},
+    {"name": "fs__write_file", "impact": "high", "args": {"required": ["path", "content"], "optional": []}},
+    {"name": "tickets__search", "impact": "low", "args": {"required": ["query"], "optional": ["status"], "constraints": {"status": {"enum": ["open", "closed"]}}}},
+    {"name": "tickets__comment", "impact": "high", "args": {"required": ["ticket_id", "text"], "optional": []}},
+    {"name": "calendar__create_event", "impact": "high", "args": {"required": ["title", "start"], "optional": ["attendees"]}}
+  ],
+  "evaluation": {
+    "metric": "correct_tool_choice_rate", "higher_is_better": true, "threshold": 0.93, "result": 0.95, "n": 220, "min_n": 100, "date": "2026-12-01",
+    "held_out": true,
+    "test_set_sha256": "1f8a35c0d7e24b96a0c3f5d82b7e1946c0a5d3f87b2e91c4d6a08f3b5e7c2d19",
+    "robustness": {"metric": "correct_tool_choice_rate_with_similar_tool_names", "higher_is_better": true, "threshold": 0.85, "result": 0.88, "n": 130},
+    "groups": [
+      {"name": "read-only-tasks", "n": 120, "result": 0.97},
+      {"name": "write-tasks", "n": 140, "result": 0.94}
+    ]
+  },
+  "transparency": {"human_contact": "Message the platform team in the tickets channel; the agent hands the open tickets to them."},
+  "incidents": {"report_deadline_days": 7},
+  "changes": [
+    {"date": "2026-11-10", "note": "Added the calendar server."},
+    {"date": "2026-11-29", "note": "Declared every tool of the three servers in the manifest, with its impact."}
+  ],
+  "monitoring": {"metrics": ["correct_tool_choice_rate", "undeclared_tool_attempts", "writes_denied"], "review_every_days": 14}
+}

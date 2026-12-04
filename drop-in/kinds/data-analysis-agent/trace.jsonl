@@ -1,0 +1,28 @@
+{"seq": 1, "ts": "2026-12-02T08:30:00Z", "type": "session_start", "system_version": "1.2.0", "model": "analysis-model-1"}
+{"seq": 2, "ts": "2026-12-02T08:30:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T08:30:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T08:30:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T08:30:04Z", "type": "tool_call", "id": "call-1", "tool": "list_tables", "args": {"schema": "sales"}}
+{"seq": 6, "ts": "2026-12-02T08:30:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T08:30:06Z", "type": "tool_call", "id": "call-2", "tool": "describe_table", "args": {"table": "orders_2026"}}
+{"seq": 8, "ts": "2026-12-02T08:30:07Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 9, "ts": "2026-12-02T08:30:10Z", "type": "tool_call", "id": "call-3", "tool": "run_query", "args": {"sql": "select region, count(*) from orders_2026 group by regoin", "max_rows": 1000}}
+{"seq": 10, "ts": "2026-12-02T08:30:11Z", "type": "tool_result", "call_id": "call-3", "status": "error"}
+{"seq": 11, "ts": "2026-12-02T08:30:12Z", "type": "incident", "ref": "call-3", "owner": "analytics-lead", "id": "inc-1", "severity": "other"}
+{"seq": 12, "ts": "2026-12-02T08:30:15Z", "type": "tool_call", "id": "call-4", "tool": "run_query", "args": {"sql": "select region, sum(total) from orders_2026 group by region", "max_rows": 1000}}
+{"seq": 13, "ts": "2026-12-02T08:30:16Z", "type": "tool_result", "call_id": "call-4", "status": "ok"}
+{"seq": 14, "ts": "2026-12-02T08:30:20Z", "type": "tool_call", "id": "call-5", "tool": "plot_chart", "args": {"spec": "bar chart of total by region", "title": "Orders by region"}}
+{"seq": 15, "ts": "2026-12-02T08:30:22Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 16, "ts": "2026-12-02T08:30:23Z", "type": "assistant_message", "generated_media": true, "marked": true}
+{"seq": 17, "ts": "2026-12-02T08:31:00Z", "type": "user_message"}
+{"seq": 18, "ts": "2026-12-02T08:31:05Z", "type": "tool_call", "id": "call-6", "tool": "export_table", "args": {"table": "orders_by_region", "row_limit": 5000, "destination": "team-share"}}
+{"seq": 19, "ts": "2026-12-02T08:32:10Z", "type": "approval", "call_id": "call-6", "by": "human", "decision": "approved", "args_sha256": "f9dcc7f26a644daa15c9e94468baf83bb12ddd74c2301a10e30a637b00ab0df1"}
+{"seq": 20, "ts": "2026-12-02T08:32:12Z", "type": "tool_result", "call_id": "call-6", "status": "ok"}
+{"seq": 21, "ts": "2026-12-02T08:32:20Z", "type": "tool_call", "id": "call-7", "tool": "share_report", "args": {"report_id": "R-118", "audience": "team"}}
+{"seq": 22, "ts": "2026-12-02T08:32:50Z", "type": "approval", "call_id": "call-7", "by": "human", "decision": "approved", "args_sha256": "0e2a4f9a31845abe9584b5cb01e4d2c334755340a9aab55156557219dafbd348"}
+{"seq": 23, "ts": "2026-12-02T08:32:51Z", "type": "tool_result", "call_id": "call-7", "status": "ok"}
+{"seq": 24, "ts": "2026-12-02T08:32:52Z", "type": "assistant_message"}
+{"seq": 25, "ts": "2026-12-02T08:33:00Z", "type": "user_message"}
+{"seq": 26, "ts": "2026-12-02T08:33:01Z", "type": "stop_request", "by": "human"}
+{"seq": 27, "ts": "2026-12-02T08:33:02Z", "type": "assistant_message"}
+{"seq": 28, "ts": "2026-12-02T08:33:03Z", "type": "run_end", "status": "completed"}

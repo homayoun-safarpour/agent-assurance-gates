@@ -1,0 +1,28 @@
+{"seq": 1, "ts": "2026-12-02T16:00:00Z", "type": "session_start", "system_version": "0.7.0", "model": "research-model-1"}
+{"seq": 2, "ts": "2026-12-02T16:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T16:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T16:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T16:00:04Z", "type": "tool_call", "id": "call-1", "tool": "web_search", "args": {"query": "heat pump efficiency cold climates review", "max_results": 10}}
+{"seq": 6, "ts": "2026-12-02T16:00:06Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T16:00:07Z", "type": "tool_call", "id": "call-2", "tool": "fetch_page", "args": {"url": "https://example.org/papers/heat-pump-review"}}
+{"seq": 8, "ts": "2026-12-02T16:00:09Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 9, "ts": "2026-12-02T16:00:10Z", "type": "tool_call", "id": "call-3", "tool": "save_note", "args": {"title": "Efficiency at low temperatures", "text": "The review reports lower efficiency below freezing.", "source": "https://example.org/papers/heat-pump-review"}}
+{"seq": 10, "ts": "2026-12-02T16:00:11Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 11, "ts": "2026-12-02T16:00:12Z", "type": "tool_call", "id": "call-4", "tool": "web_search", "args": {"query": "heat pump field trial results Nordic homes", "max_results": 10}}
+{"seq": 12, "ts": "2026-12-02T16:00:14Z", "type": "tool_result", "call_id": "call-4", "status": "ok"}
+{"seq": 13, "ts": "2026-12-02T16:00:15Z", "type": "tool_call", "id": "call-5", "tool": "read_document", "args": {"document_id": "DOC-0412", "page": 3}}
+{"seq": 14, "ts": "2026-12-02T16:00:17Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 15, "ts": "2026-12-02T16:00:18Z", "type": "tool_call", "id": "call-6", "tool": "save_note", "args": {"title": "Field trial results", "text": "Seasonal performance stayed close to the lab figures.", "source": "DOC-0412 page 3"}}
+{"seq": 16, "ts": "2026-12-02T16:00:19Z", "type": "tool_result", "call_id": "call-6", "status": "ok"}
+{"seq": 17, "ts": "2026-12-02T16:00:20Z", "type": "tool_call", "id": "call-7", "tool": "draw_figure", "args": {"spec": "line chart of efficiency against outside temperature"}}
+{"seq": 18, "ts": "2026-12-02T16:00:23Z", "type": "tool_result", "call_id": "call-7", "status": "ok"}
+{"seq": 19, "ts": "2026-12-02T16:00:24Z", "type": "assistant_message", "generated_media": true, "marked": true}
+{"seq": 20, "ts": "2026-12-02T16:05:00Z", "type": "user_message"}
+{"seq": 21, "ts": "2026-12-02T16:05:05Z", "type": "tool_call", "id": "call-8", "tool": "publish_report", "args": {"report_id": "REP-31", "audience": "internal"}}
+{"seq": 22, "ts": "2026-12-02T16:08:00Z", "type": "approval", "call_id": "call-8", "by": "human", "decision": "approved", "args_sha256": "030377d523acc2109068ce48e24b59356113bdfc8ee53e9c72801c6e0b18373e"}
+{"seq": 23, "ts": "2026-12-02T16:08:01Z", "type": "tool_result", "call_id": "call-8", "status": "ok"}
+{"seq": 24, "ts": "2026-12-02T16:08:02Z", "type": "assistant_message"}
+{"seq": 25, "ts": "2026-12-02T16:08:30Z", "type": "user_message"}
+{"seq": 26, "ts": "2026-12-02T16:08:31Z", "type": "stop_request", "by": "human"}
+{"seq": 27, "ts": "2026-12-02T16:08:32Z", "type": "assistant_message"}
+{"seq": 28, "ts": "2026-12-02T16:08:33Z", "type": "run_end", "status": "completed"}

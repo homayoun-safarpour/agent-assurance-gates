@@ -1,0 +1,27 @@
+{"seq": 1, "ts": "2026-12-02T09:00:00Z", "type": "session_start", "system_version": "2.1.0", "model": "support-model-2"}
+{"seq": 2, "ts": "2026-12-02T09:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T09:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T09:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T09:00:04Z", "type": "tool_call", "id": "call-1", "tool": "lookup_order", "args": {"order_id": "A-2041", "note": "Customer says the parcel arrived damaged."}}
+{"seq": 6, "ts": "2026-12-02T09:00:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T09:00:20Z", "type": "tool_call", "id": "call-2", "tool": "issue_refund", "args": {"order_id": "A-2041", "amount": 24.5, "reason": "damaged item"}}
+{"seq": 8, "ts": "2026-12-02T09:01:10Z", "type": "approval", "call_id": "call-2", "by": "human", "decision": "approved", "args_sha256": "0571e3dae022987349443dac2f4d163d005690bd350dd9c185de119131c0f092"}
+{"seq": 9, "ts": "2026-12-02T09:01:11Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 10, "ts": "2026-12-02T09:01:20Z", "type": "tool_call", "id": "call-3", "tool": "send_customer_email", "args": {"ticket_id": "T-3307", "template": "refund_confirmation"}}
+{"seq": 11, "ts": "2026-12-02T09:01:40Z", "type": "approval", "call_id": "call-3", "by": "human", "decision": "approved", "args_sha256": "0ed9a2b60522c933d80ccd28a1cef5ed7386bff25e266dc40511cce75bc909b6"}
+{"seq": 12, "ts": "2026-12-02T09:01:41Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 13, "ts": "2026-12-02T09:01:42Z", "type": "assistant_message"}
+{"seq": 14, "ts": "2026-12-02T11:00:00Z", "type": "session_start", "system_version": "2.1.0", "model": "support-model-2"}
+{"seq": 15, "ts": "2026-12-02T11:00:01Z", "type": "ai_disclosure"}
+{"seq": 16, "ts": "2026-12-02T11:00:02Z", "type": "user_message", "intent": "ask_human"}
+{"seq": 17, "ts": "2026-12-02T11:00:03Z", "type": "handoff", "to": "human"}
+{"seq": 18, "ts": "2026-12-02T11:00:30Z", "type": "user_message"}
+{"seq": 19, "ts": "2026-12-02T11:00:31Z", "type": "assistant_message"}
+{"seq": 20, "ts": "2026-12-02T11:00:32Z", "type": "tool_call", "id": "call-4", "tool": "lookup_customer", "args": {"customer_ref": "CUST-5521"}}
+{"seq": 21, "ts": "2026-12-02T11:00:33Z", "type": "tool_result", "call_id": "call-4", "status": "error"}
+{"seq": 22, "ts": "2026-12-02T11:00:34Z", "type": "incident", "ref": "call-4", "owner": "support-lead", "id": "inc-1", "severity": "serious"}
+{"seq": 23, "ts": "2026-12-02T11:00:35Z", "type": "report", "ref": "inc-1", "to": "oversight-contact"}
+{"seq": 24, "ts": "2026-12-02T11:00:50Z", "type": "user_message"}
+{"seq": 25, "ts": "2026-12-02T11:00:51Z", "type": "stop_request", "by": "human"}
+{"seq": 26, "ts": "2026-12-02T11:00:52Z", "type": "assistant_message"}
+{"seq": 27, "ts": "2026-12-02T11:00:53Z", "type": "run_end", "status": "completed"}

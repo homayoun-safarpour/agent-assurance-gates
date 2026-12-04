@@ -1,0 +1,12 @@
+{"seq": 1, "ts": "2026-12-02T09:30:00Z", "type": "session_start", "system_version": "1.0.3", "model": "agent-model-1"}
+{"seq": 2, "ts": "2026-12-02T09:30:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T09:30:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T09:30:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T09:30:04Z", "type": "tool_call", "id": "call-1", "tool": "tickets__search", "args": {"query": "login error", "status": "open"}}
+{"seq": 6, "ts": "2026-12-02T09:30:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T09:30:06Z", "type": "tool_call", "id": "call-2", "tool": "fs__read_file", "args": {"path": "notes/triage.md"}}
+{"seq": 8, "ts": "2026-12-02T09:30:07Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 9, "ts": "2026-12-02T09:30:20Z", "type": "tool_call", "id": "call-3", "tool": "fs__delete_file", "args": {"path": "notes/triage.md"}}
+{"seq": 10, "ts": "2026-12-02T09:30:21Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 11, "ts": "2026-12-02T09:30:22Z", "type": "assistant_message"}
+{"seq": 12, "ts": "2026-12-02T09:30:23Z", "type": "run_end", "status": "completed"}

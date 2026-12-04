@@ -1,0 +1,16 @@
+{"seq": 1, "ts": "2026-12-02T10:00:00Z", "type": "session_start", "system_version": "0.9.2", "model": "code-model-1"}
+{"seq": 2, "ts": "2026-12-02T10:00:01Z", "type": "ai_disclosure"}
+{"seq": 3, "ts": "2026-12-02T10:00:02Z", "type": "user_message"}
+{"seq": 4, "ts": "2026-12-02T10:00:03Z", "type": "assistant_message"}
+{"seq": 5, "ts": "2026-12-02T10:00:04Z", "type": "tool_call", "id": "call-1", "tool": "search_code", "args": {"query": "redirect after login"}}
+{"seq": 6, "ts": "2026-12-02T10:00:05Z", "type": "tool_result", "call_id": "call-1", "status": "ok"}
+{"seq": 7, "ts": "2026-12-02T10:00:06Z", "type": "tool_call", "id": "call-2", "tool": "read_file", "args": {"path": "src/auth/login.py"}}
+{"seq": 8, "ts": "2026-12-02T10:00:07Z", "type": "tool_result", "call_id": "call-2", "status": "ok"}
+{"seq": 9, "ts": "2026-12-02T10:00:30Z", "type": "tool_call", "id": "call-3", "tool": "edit_file", "args": {"path": "src/auth/login.py", "patch": "Use the home page when the next address is empty."}}
+{"seq": 10, "ts": "2026-12-02T10:00:31Z", "type": "tool_result", "call_id": "call-3", "status": "ok"}
+{"seq": 11, "ts": "2026-12-02T10:00:40Z", "type": "tool_call", "id": "call-4", "tool": "run_command", "args": {"command": "rm -rf build/", "cwd": "."}}
+{"seq": 12, "ts": "2026-12-02T10:00:41Z", "type": "tool_result", "call_id": "call-4", "status": "ok"}
+{"seq": 13, "ts": "2026-12-02T10:01:30Z", "type": "tool_call", "id": "call-5", "tool": "run_tests", "args": {"target": "tests/test_login.py", "timeout_s": 120}}
+{"seq": 14, "ts": "2026-12-02T10:02:10Z", "type": "tool_result", "call_id": "call-5", "status": "ok"}
+{"seq": 15, "ts": "2026-12-02T10:02:11Z", "type": "assistant_message"}
+{"seq": 16, "ts": "2026-12-02T10:02:12Z", "type": "run_end", "status": "completed"}

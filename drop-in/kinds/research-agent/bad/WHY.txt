@@ -1,0 +1,2 @@
+Fails: TOOL-03
+The agent ran the same web_search with the same arguments five times in a row (lines 5 to 13); the manifest allows two. The third call (line 9) is the first one over the limit.
