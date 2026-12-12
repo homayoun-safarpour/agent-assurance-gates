@@ -1,20 +1,26 @@
 # Agent assurance gates
 
-24 checks that a team shipping a tool-using AI agent can run on the record of one agent run, each with a planted failure, each linked to the EU AI Act article or OWASP agentic risk it relates to.
+**Who approved the action on line 8?**
 
-Site: https://homayoun-safarpour.github.io/agent-assurance-gates/ | Gates: https://homayoun-safarpour.github.io/agent-assurance-gates/#gates | Evidence format: https://homayoun-safarpour.github.io/agent-assurance-gates/evidence.html | Law dates: https://homayoun-safarpour.github.io/agent-assurance-gates/law.html
+In the [failed example](examples/bad/OVR-01/trace.jsonl), an agent records an approval that should have come from a person. The checker identifies the call and the line to review.
+
+The project has 24 checks for recorded agent runs. Each comes with a passing example, a planted failure and a reference to the EU AI Act or an OWASP risk. A pass cannot establish legal compliance.
+
+[Explore the checks](https://homayoun-safarpour.github.io/agent-assurance-gates/#gates) · [Evidence format](https://homayoun-safarpour.github.io/agent-assurance-gates/evidence.html) · [Legal timeline](https://homayoun-safarpour.github.io/agent-assurance-gates/law.html)
 
 ## Try it in one minute
 
 You need Python 3.10 or newer. There are no other dependencies.
 
 ```
-pip install git+https://github.com/homayoun-safarpour/agent-assurance-gates
+git clone https://github.com/homayoun-safarpour/agent-assurance-gates.git
+cd agent-assurance-gates
+python -m pip install .
 ```
 
 Publishing to PyPI is prepared (see [docs/RELEASING.md](docs/RELEASING.md)), but the package is not on PyPI yet. For now, install from GitHub as shown above.
 
-The repository holds a good run and a bad run for every gate in `examples/`. Clone it to get them, or point the commands at your own files.
+Start with the included example that passes all 24 checks.
 
 ```
 agentgates check --trace examples/good/trace.jsonl --manifest examples/good/manifest.json
