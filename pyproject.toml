@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-assurance-gates"
-version = "0.1.0"
+version = "0.1.1"
 description = "24 checks for the record of one tool-using AI agent run, each with a planted failure."
 readme = "README.md"
 requires-python = ">=3.10"
