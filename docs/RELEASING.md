@@ -1,6 +1,6 @@
 # Releasing to PyPI
 
-The package is not on PyPI yet. The workflow `.github/workflows/publish.yml` is ready. It uses PyPI trusted publishing, so no password and no token is stored anywhere. These steps are for the owner and are done once, in this order.
+The package is on PyPI since 0.1.1 (15 December 2026): https://pypi.org/project/agent-assurance-gates/. The workflow `.github/workflows/publish.yml` is ready. It uses PyPI trusted publishing, so no password and no token is stored anywhere. The one-time set-up below is done; it is kept here as a record.
 
 ## One-time set-up
 
@@ -17,6 +17,5 @@ The package is not on PyPI yet. The workflow `.github/workflows/publish.yml` is 
 1. Change `version` in `pyproject.toml` and merge the change to `main`. Make sure the tests pass.
 2. On GitHub, make a release for that version (Releases, then "Draft a new release").
 3. The workflow builds the package and waits for your approval of the `pypi` environment. After you approve, it publishes to PyPI.
-4. When the first release is out, change the Install note in `README.md` to say the package is on PyPI.
 
 You can also start the workflow by hand from the Actions tab (`workflow_dispatch`). It still waits for your approval.

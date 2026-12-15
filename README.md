@@ -13,12 +13,15 @@ The project has 24 checks for recorded agent runs. Each comes with a passing exa
 You need Python 3.10 or newer. There are no other dependencies.
 
 ```
-git clone https://github.com/homayoun-safarpour/agent-assurance-gates.git
-cd agent-assurance-gates
-python -m pip install .
+python -m pip install agent-assurance-gates
 ```
 
-Publishing to PyPI is prepared (see [docs/RELEASING.md](docs/RELEASING.md)), but the package is not on PyPI yet. For now, install from GitHub as shown above.
+The package is on [PyPI](https://pypi.org/project/agent-assurance-gates/). To try the included examples, clone the repository for its `examples` folder:
+
+```
+git clone https://github.com/homayoun-safarpour/agent-assurance-gates.git
+cd agent-assurance-gates
+```
 
 Start with the included example that passes all 24 checks.
 
